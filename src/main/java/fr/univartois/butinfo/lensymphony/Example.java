@@ -30,6 +30,7 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
 import fr.univartois.butinfo.lensymphony.notes.NotePitch;
 import fr.univartois.butinfo.lensymphony.notes.NoteValue;
 import fr.univartois.butinfo.lensymphony.notes.PitchClass;
+import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundGenerator;
 import fr.univartois.butinfo.lensymphony.synthesizer.SimpleMusicSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.MusicSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
@@ -51,9 +52,8 @@ public final class Example {
 
     /**
      * The note synthesizer used to synthesize notes.
-     * TODO: You have to set it with your own implementation.
      */
-    private static NoteSynthesizer noteSynthesizer = null;
+    private static NoteSynthesizer noteSynthesizer = new PureSoundGenerator();
 
     /**
      * Disables instantiation.
