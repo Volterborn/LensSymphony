@@ -15,7 +15,7 @@ public class SimpleNoteFactory implements AbstractNoteFactory {
      * Private constructor to prevent direct instantiation
      * from outside (new SimpleNoteFactory()).
      */
-    public SimpleNoteFactory() {
+    private SimpleNoteFactory() {
         super();
     }
 
@@ -43,14 +43,6 @@ public class SimpleNoteFactory implements AbstractNoteFactory {
     @Override
     public Note createRest(NoteValue value) {
         return new Rest(value);
-    }
-
-    public Note createDottedNote(Note note, int dots) {
-        return null;
-    }
-
-    public Note createTiedNote(Note... notes) {
-        return null;
     }
 
     @Override
