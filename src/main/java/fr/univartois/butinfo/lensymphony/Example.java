@@ -47,7 +47,7 @@ public final class Example {
     /**
      * The note factory used to create notes.
      */
-    private static AbstractNoteFactory noteFactory = new SimpleNoteFactory();
+    private static AbstractNoteFactory noteFactory = SimpleNoteFactory.getInstance();
 
     /**
      * The note synthesizer used to synthesize notes.

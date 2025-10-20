@@ -9,7 +9,7 @@ class SimpleNoteFactoryTest{
 
     @BeforeEach
     void setUp() {
-        factory = new SimpleNoteFactory();
+        factory = SimpleNoteFactory.getInstance();
     }
 
     @Test
