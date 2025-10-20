@@ -145,6 +145,37 @@ class LenSymphony {
     + {static} main(args: String[]): void
 }
 
+class SimpleNoteFactory implements AbstractNoteFactory {
+    + {static} INSTANCE: SimpleNoteFactory
+    + createRest(value: NoteValue): Note
+    + createNote(pitch: NotePitch, value: NoteValue): Note
+    + createDottedNote(note: Note): Note
+    + createFermataOn(note: Note): Note
+    + createTiedNotes(notes: Note[]): Note
+    + createTiedNotes(notes: List<Note>): Note
+}
+
+class Rest implements Note {
+    - value: NoteValue
+    + Rest(value: NoteValue)
+    + getFrequency(): double
+    + getDuration(tempo: int): int
+}
+
+class NoteMusic implements Note {
+    - pitch: NotePitch
+    - value: NoteValue
+    + NoteMusic(pitch: NotePitch, value: NoteValue)
+    + getFrequency(): double
+    + getDuration(tempo: int): int
+}
+
+class PureSoundGenerator implements NoteSynthesizer {
+    + {static} INSTANCE: PureSoundGenerator
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+
 Example --> AbstractNoteFactory : << uses >>
 Example --> MusicXMLSaxParser : << uses >>
 Example --> NoteSynthesizer : << uses >>
