@@ -56,7 +56,5 @@ public class SimpleNoteFactory implements AbstractNoteFactory {
     }
 
     @Override
-    public Note createTiedNotes(List<Note> notes) {
-        return null;
-    }
+    public Note createTiedNotes(List<Note> notes) { return null; }
 }
