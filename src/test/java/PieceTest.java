@@ -32,7 +32,7 @@ class PieceTest {
     @Test
     void testGetStavesReferenceMutable() {
         var staves = new ArrayList<Staff>();
-        staves.add(new Staff(Instrument.PIANO));
+        staves.add(new Staff(Instrument.PURE_SOUND));
         var piece = new Piece(90.0, staves);
 
         assertEquals(staves, piece.getStaves());
@@ -51,8 +51,8 @@ class PieceTest {
     @DisplayName("Test that the Piece iterator works")
     void testPieceIterator() {
         // Arrange
-        Staff staff1 = new Staff(Instrument.PIANO);
-        Staff staff2 = new Staff(Instrument.PIANO);
+        Staff staff1 = new Staff(Instrument.PURE_SOUND);
+        Staff staff2 = new Staff(Instrument.PURE_SOUND);
         var stavesList = List.of(staff1, staff2);
         var piece = new Piece(120.0, stavesList);
 

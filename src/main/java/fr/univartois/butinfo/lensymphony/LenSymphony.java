@@ -73,7 +73,7 @@ public final class LenSymphony {
         List<Staff> staves = new ArrayList<>();
         for (List<Note> notesOfStaff : parts.values()) {
             // Assign the default instrument for this sprint
-            Staff staff = new Staff(Instrument.PIANO);
+            Staff staff = new Staff(Instrument.PURE_SOUND);
             for (Note note : notesOfStaff) {
                 staff.addNote(note);
             }

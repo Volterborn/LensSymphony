@@ -11,7 +11,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
@@ -28,7 +27,7 @@ class StaffTest {
     private Note note2;
     private Note rest;
     private List<Note> noteList; // Used for comparison
-    private final Instrument instrument = Instrument.PIANO;
+    private final Instrument instrument = Instrument.PURE_SOUND;
 
     @BeforeEach
     void setUp() {
