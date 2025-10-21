@@ -9,7 +9,7 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * played by a specific instrument.
  * It is iterable, allowing to traverse the notes it contains.
  *
- * @author Gauthier De Massary
+ * @author Damien Chirez
  * @version 0.1.0
  */
 public class Staff implements Iterable<Note> {
