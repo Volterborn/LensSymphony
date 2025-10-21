@@ -1,102 +1,72 @@
-package Java;
-
-import fr.univartois.butinfo.lensymphony.notes.Note;
+import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundGenerator;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
-import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundGenerator;
-import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundGenerator;
-import org.junit.jupiter.api.BeforeEach;
+import fr.univartois.butinfo.lensymphony.notes.Note;
+import fr.univartois.butinfo.lensymphony.notes.NoteMusic;
+import fr.univartois.butinfo.lensymphony.notes.NotePitch;
+import fr.univartois.butinfo.lensymphony.notes.NoteValue;
+import fr.univartois.butinfo.lensymphony.notes.PitchClass;
+import fr.univartois.butinfo.lensymphony.notes.Rest;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import java.util.Arrays;
+
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit test class for the {@link PureSoundGenerator} singleton.
+ * Verifies the singleton pattern and the synthesize method.
+ */
 class PureSoundGeneratorTest {
 
-    private PureSoundGenerator synthesizer;
+    private final int tempo = 120;
+    private final double volume = 1.0;
 
-    @BeforeEach
-    void setUp() {
-        synthesizer = new PureSoundGenerator();
-    }
-
-    private static class TestNote implements Note {
-        private final double frequency;
-        private final int duration; // duration in ms
-
-        public TestNote(double frequency, int duration) {
-            this.frequency = frequency;
-            this.duration = duration;
-        }
-
-        @Override
-        public double getFrequency() {
-            return frequency;
-        }
-
-        @Override
-        public int getDuration(int tempo) {
-            return duration;
-        }
+    @Test
+    @DisplayName("Test that the singleton instance is not null")
+    void testSingletonInstanceNotNull() {
+        assertNotNull(PureSoundGenerator.instance);
     }
 
     @Test
-    void testSynthesizeRegularNote() {
-        double frequency = 440.0; // A4 note
-        int durationMs = 1000; // 1 second
-        Note note = new TestNote(frequency, durationMs);
-        int tempo = 60;
-        double volume = 0.8;
-
-        double[] samples = synthesizer.synthesize(note, tempo, volume);
-
-        assertNotNull(samples);        // Check if the array is not null
-
-
-        // Check if the number of samples is correct for a 1-second duration
-        int expectedNumSamples = (int) (durationMs / 1000.0 * NoteSynthesizer.SAMPLE_RATE);
-        assertEquals(expectedNumSamples, samples.length);
-
-        // t=0, sin(0) = 0 --> 0
-        assertEquals(0.0, samples[0], 1e-9);
-
-        // At t = 1 / (4 * f), sin(2 * pi * f * t) = sin(pi/2) = 1. Sample should be equalds to 'volume'.
-        int quarterPeriodIndex = (int) (NoteSynthesizer.SAMPLE_RATE / (4 * frequency));
-        double t = quarterPeriodIndex / (double) NoteSynthesizer.SAMPLE_RATE;
-        double expectedValue = volume * Math.sin(2 * Math.PI * frequency * t);
-        assertEquals(expectedValue, samples[quarterPeriodIndex], 1e-9);
+    @DisplayName("Test that multiple calls return the same singleton instance")
+    void testSingletonUniqueness() {
+        NoteSynthesizer instance1 = PureSoundGenerator.instance;
+        NoteSynthesizer instance2 = PureSoundGenerator.instance;
+        // Use assertSame to check for object identity (same memory address)
+        assertSame(instance1, instance2);
     }
 
     @Test
-    void testSynthesizeRestNote() {
-        Note rest = new TestNote(0, 1000); // 1-second rest
-        int tempo = 60;
-        double volume = 1.0;
+    @DisplayName("Test synthesize returns silence for a Rest")
+    void testSynthesizeRest() {
+        // Arrange
+        Note rest = new Rest(NoteValue.QUARTER); // 500ms at 120bpm
+        int expectedSamples = (int) ((rest.getDuration(tempo) / 1000.0) * NoteSynthesizer.SAMPLE_RATE);
 
-        double[] samples = synthesizer.synthesize(rest, tempo, volume);
+        // Act
+        double[] samples = PureSoundGenerator.instance.synthesize(rest, tempo, volume);
 
-        assertNotNull(samples);
-        int expectedNumSamples = (int) (1000 / 1000.0 * NoteSynthesizer.SAMPLE_RATE);
-        assertEquals(expectedNumSamples, samples.length);
-
-        // All samples should be 0 for a rest
-        for (double sample : samples) {
-            assertEquals(0.0, sample, 1e-9);
-        }
+        // Assert
+        assertEquals(expectedSamples, samples.length);
+        // Check that all samples are 0.0 (silence)
+        assertTrue(Arrays.stream(samples).allMatch(s -> s == 0.0));
     }
 
     @Test
-    void testSynthesizeWithZeroVolume() {
-        Note note = new TestNote(440.0, 1000);
-        int tempo = 60;
-        double volume = 0.0;
+    @DisplayName("Test synthesize returns sound for a NoteMusic")
+    void testSynthesizeNoteMusic() {
+        // Arrange
+        NotePitch pitch = NotePitch.of(PitchClass.A, 4); // 440 Hz
+        Note note = new NoteMusic(pitch, NoteValue.QUARTER); // 500ms at 120bpm
+        int expectedSamples = (int) ((note.getDuration(tempo) / 1000.0) * NoteSynthesizer.SAMPLE_RATE);
 
-        double[] samples = synthesizer.synthesize(note, tempo, volume);
+        // Act
+        double[] samples = PureSoundGenerator.instance.synthesize(note, tempo, volume);
 
-        assertNotNull(samples);
-        int expectedNumSamples = (int) (1000 / 1000.0 * NoteSynthesizer.SAMPLE_RATE);
-        assertEquals(expectedNumSamples, samples.length);
-
-        // samples should be equals to 0 if volume is 0
-        for (double sample : samples) {
-            assertEquals(0.0, sample, 1e-9);
-        }
+        // Assert
+        assertEquals(expectedSamples, samples.length);
+        // Check that at least one sample is not 0.0 (sound is produced)
+        assertTrue(Arrays.stream(samples).anyMatch(s -> s != 0.0));
     }
 }

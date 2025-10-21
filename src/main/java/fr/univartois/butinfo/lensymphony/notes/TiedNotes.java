@@ -28,7 +28,6 @@ public class TiedNotes implements Note {
      */
     @Override
     public double getFrequency() {
-        // The pitch is that of the first note in the series.
         return notes.get(0).getFrequency();
     }
 
@@ -42,7 +41,6 @@ public class TiedNotes implements Note {
      */
     @Override
     public int getDuration(int tempo) {
-        // Adds the durations of the notes it contains
         int totalDuration = 0;
         for (Note note : notes) {
             totalDuration += note.getDuration(tempo);
