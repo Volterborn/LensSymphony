@@ -137,21 +137,24 @@ class Example {
     - {static} noteFactory: AbstractNoteFactory
     - {static} noteSynthesizer: NoteSynthesizer
     + {static} main(args: String[]): void
+    
 }
 
 class LenSymphony {
     - {static} noteFactory: AbstractNoteFactory
     - {static} noteSynthesizer: NoteSynthesizer
+    + LenSymphony()
     + {static} main(args: String[]): void
-}
+    }
 
 class SimpleNoteFactory implements AbstractNoteFactory {
     + {static} INSTANCE: SimpleNoteFactory
-    + createRest(value: NoteValue): Note
+    + SimpleNoteFactory()
+    + {static} getInstance() : INSTANCE
     + createNote(pitch: NotePitch, value: NoteValue): Note
+    + createRest(value: NoteValue): Note
     + createDottedNote(note: Note): Note
     + createFermataOn(note: Note): Note
-    + createTiedNotes(notes: Note[]): Note
     + createTiedNotes(notes: List<Note>): Note
 }
 
@@ -173,11 +176,13 @@ class NoteMusic implements Note {
 class PureSoundGenerator implements NoteSynthesizer {
     + {static} INSTANCE: PureSoundGenerator
     + synthesize(note: Note, tempo: int, volume: double): double[]
+    
 }
 
 class NoteDoted implements Note {
     - decoratedNote : Note
     + getFrequency : double 
+    + NoteDoted(decoratedNote: Note)
     + getDuration(tempo: int) : int
 }
 
@@ -186,17 +191,42 @@ class TiedNotes implements Note {
     + getFrequency: double
     + getDuration(tempo: int): int
     + getNotes(): List<Note> 
+    + TiedNotes(notes: List<Note>)
 }
 
 class Staff implements Iterable<Note> {
     - notes: List<Note>
     - instrument: Instrument
+    + staff(instrument: Instrument)
     + getInstrument(): Instrument
+    + addNote(note: Note): 
     + iterator: Iterator<Note>
 }
 
+class CompositeMusicSynthesizer implements NoteSynthesizer{
+    - synthesizers : List<MusicSynthesizer>
+    - samples : double
+    + CompositeMusicSynthesizer(synthesizers: List<MusicSynthesizer>)
+    + synthesize(): void
+    + getSamples(): double[]
+
+}
+
+class Piece {
+    - tempo: double
+    - staves: List<Staff>
+    + Piece(tempo:double, staves:List<Staff>)
+    + getTempo(): Tempo
+    + getStaves(): List<staves>
+    + iterator(): iterator<staves> 
+}
+
+
+
 enum Instrument {
     + PIANO 
+    + PURE_SOUND
+    + RICH_SYNTH
     + Instrument(synthetizer: NoteSynthetizer)
     + getSynthesizer(): NoteSynthetizer
 }
@@ -209,7 +239,13 @@ class Piece {
     + getStaves(): List<Staff>
 }
 
-
+class Fermata implements Note {
+    - decoratedNote :Note
+    - DURATION_MULTIPLIER: double
+    + Fermata(decoratedNote: Note) 
+    + getFrequency(): double
+    + getDecoration(tempo: int): int
+}
 
 Example --> AbstractNoteFactory : << uses >>
 Example --> MusicXMLSaxParser : << uses >>
@@ -221,11 +257,14 @@ NoteMusic --> Note : << implements >>
 Rest --> Note : << implements >>
 TiedNotes --> Note : << implements >>
 NoteDoted --> Note : << implements >>
+Fermata --> Note : << implements >>
+
 
 SimpleNoteFactory --> NoteMusic : << creates >>
 SimpleNoteFactory --> Rest : << creates >>
 SimpleNoteFactory --> NoteDoted : << creates >>
 SimpleNoteFactory --> TiedNotes : << creates >>
+SimpleNoteFactory --> Fermata : <<creates>>
 
 Staff o-- "*" Note
 Piece o-- "*" Staff
