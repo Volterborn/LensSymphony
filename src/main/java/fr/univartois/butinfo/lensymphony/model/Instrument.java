@@ -15,7 +15,7 @@ public enum Instrument {
     /**
      * A default piano instrument using a pure sound generator.
      */
-    PIANO(PureSoundGenerator.instance);
+    PURE_SOUND(PureSoundGenerator.instance);
 
     /**
      * The note synthesizer used by this instrument.

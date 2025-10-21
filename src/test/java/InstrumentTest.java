@@ -16,7 +16,7 @@ class InstrumentTest {
     @Test
     @DisplayName("Test that PIANO instrument is not null")
     void testPianoInstrumentExists() {
-        assertNotNull(Instrument.PIANO);
+        assertNotNull(Instrument.PURE_SOUND);
     }
 
     @Test
@@ -26,7 +26,7 @@ class InstrumentTest {
         NoteSynthesizer expectedSynthesizer = PureSoundGenerator.instance;
 
         // Act
-        NoteSynthesizer actualSynthesizer = Instrument.PIANO.getSynthesizer();
+        NoteSynthesizer actualSynthesizer = Instrument.PURE_SOUND.getSynthesizer();
 
         // Assert
         assertNotNull(actualSynthesizer);
