@@ -9,7 +9,7 @@ public class SimpleNoteFactory implements AbstractNoteFactory {
     /**
      * The unique private instance of the factory.
      */
-    private static final SimpleNoteFactory instance = new SimpleNoteFactory();
+    private static final SimpleNoteFactory INSTANCE = new SimpleNoteFactory();
 
     /**
      * Private constructor to prevent direct instantiation
@@ -24,7 +24,7 @@ public class SimpleNoteFactory implements AbstractNoteFactory {
      * @return The unique instance of SimpleNoteFactory.
      */
     public static SimpleNoteFactory getInstance() {
-        return instance;
+        return INSTANCE;
     }
 
     /**
