@@ -21,6 +21,7 @@
  * USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+
 package fr.univartois.butinfo.lensymphony;
 
 import fr.univartois.butinfo.lensymphony.notes.*;
