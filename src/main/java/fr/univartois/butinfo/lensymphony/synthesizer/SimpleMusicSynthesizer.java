@@ -23,8 +23,12 @@
 
 package fr.univartois.butinfo.lensymphony.synthesizer;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
+import fr.univartois.butinfo.lensymphony.model.Piece;
+import fr.univartois.butinfo.lensymphony.model.Staff;
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
 /**
@@ -74,6 +78,20 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
         this.tempo = tempo;
         this.notes = notes;
         this.synthesizer = synthetizer;
+        this.samples = new double[0];
+    }
+
+    public SimpleMusicSynthesizer(Piece piece) {
+        this.tempo = (int)piece.getTempo();
+        List<Note> allNotes = new ArrayList<>();
+        for (Staff staff : piece.getStaves()) {
+            for (Note note : staff) {
+                allNotes.add(note);
+            }
+        }
+        this.notes = allNotes;
+        // TODO: Le faire prortablement en fonction de l'instrument de la portée (Staff)
+        this.synthesizer = PureSoundGenerator.getInstance();
         this.samples = new double[0];
     }
 
