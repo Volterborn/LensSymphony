@@ -75,9 +75,7 @@ public class SimpleNoteFactory implements AbstractNoteFactory {
     }
 
     @Override
-    public Note createFermataOn(Note note) {
-        return null;
-    }
+    public Note createFermataOn(Note note) { return new Fermata(note);}
 
     @Override
     public Note createTiedNotes(List<Note> notes) { return new TiedNotes(notes); }
