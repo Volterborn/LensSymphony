@@ -1,5 +1,6 @@
 package fr.univartois.butinfo.lensymphony.model;
 
+import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicsSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundGenerator;
 
@@ -15,7 +16,13 @@ public enum Instrument {
     /**
      * A default piano instrument using a pure sound generator.
      */
-    PURE_SOUND(PureSoundGenerator.instance);
+    PURE_SOUND(PureSoundGenerator.instance), // <-- CORRECTION : ' ; ' remplacé par ' , '
+
+    /**
+     * AJOUT : A rich synthesizer instrument using 20 harmonics.
+     * It decorates the PureSoundGenerator with the HarmonicsSynthesizer.
+     */
+    RICH_SYNTH(new HarmonicsSynthesizer(PureSoundGenerator.instance, 20)); // <-- Le ';' est correct ici
 
     /**
      * The note synthesizer used by this instrument.
