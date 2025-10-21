@@ -30,4 +30,25 @@ class SimpleNoteFactoryTest{
         assertEquals(fr.univartois.butinfo.lensymphony.notes.NoteValue.WHOLE, music.getValue());
     }
 
+    @Test
+    void testCreateDottedNote() {
+        var pitch = fr.univartois.butinfo.lensymphony.notes.NotePitch.of(fr.univartois.butinfo.lensymphony.notes.PitchClass.C, 4);
+        var base = factory.createNote(pitch, fr.univartois.butinfo.lensymphony.notes.NoteValue.QUARTER);
+        var dotted = factory.createDottedNote(base);
+        assertNotNull(dotted);
+        assertTrue(dotted instanceof fr.univartois.butinfo.lensymphony.notes.NoteDoted);
+    }
+
+    @Test
+    void testCreateTiedNotes() {
+        var p1 = fr.univartois.butinfo.lensymphony.notes.NotePitch.of(fr.univartois.butinfo.lensymphony.notes.PitchClass.E, 4);
+        var n1 = factory.createNote(p1, fr.univartois.butinfo.lensymphony.notes.NoteValue.QUARTER);
+        var p2 = fr.univartois.butinfo.lensymphony.notes.NotePitch.of(fr.univartois.butinfo.lensymphony.notes.PitchClass.F, 4);
+        var n2 = factory.createNote(p2, fr.univartois.butinfo.lensymphony.notes.NoteValue.QUARTER);
+        var tied = factory.createTiedNotes(java.util.Arrays.asList(n1, n2));
+        assertNotNull(tied);
+        assertTrue(tied instanceof fr.univartois.butinfo.lensymphony.notes.TiedNotes);
+    }
+
+
 }
