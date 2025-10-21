@@ -175,6 +175,41 @@ class PureSoundGenerator implements NoteSynthesizer {
     + synthesize(note: Note, tempo: int, volume: double): double[]
 }
 
+class NoteDoted implements Note {
+    - decoratedNote : Note
+    + getFrequency : double 
+    + getDuration(tempo: int) : int
+}
+
+class TiedNotes implements Note {
+    - notes: List<Note>
+    + getFrequency: double
+    + getDuration(tempo: int): int
+    + getNotes(): List<Note> 
+}
+
+class Staff implements Iterable<Note> {
+    - notes: List<Note>
+    - instrument: Instrument
+    + getInstrument(): Instrument
+    + iterator: Iterator<Note>
+}
+
+enum Instrument {
+    + PIANO 
+    + Instrument(synthetizer: NoteSynthetizer)
+    + getSynthesizer(): NoteSynthetizer
+}
+
+class Piece {
+    - tempo: double
+    - staves: List<Staff>
+    + Piece(tempo: double, staves: List<Staff>)
+    + getTempo(): double
+    + getStaves(): List<Staff>
+}
+
+
 
 Example --> AbstractNoteFactory : << uses >>
 Example --> MusicXMLSaxParser : << uses >>
@@ -182,6 +217,22 @@ Example --> NoteSynthesizer : << uses >>
 LenSymphony --> AbstractNoteFactory : << uses >>
 LenSymphony --> MusicXMLSaxParser : << uses >>
 LenSymphony --> NoteSynthesizer : << uses >>
+NoteMusic --> Note : << implements >>
+Rest --> Note : << implements >>
+TiedNotes --> Note : << implements >>
+NoteDoted --> Note : << implements >>
+
+SimpleNoteFactory --> NoteMusic : << creates >>
+SimpleNoteFactory --> Rest : << creates >>
+SimpleNoteFactory --> NoteDoted : << creates >>
+SimpleNoteFactory --> TiedNotes : << creates >>
+
+Staff o-- "*" Note
+Piece o-- "*" Staff
+Instrument --> NoteSynthesizer : << uses >>
+
+' Décorateur : NoteDoted "contient" une note décorée '
+NoteDoted o-- Note : decoratedNote
 ```
 
 ## Feature list
