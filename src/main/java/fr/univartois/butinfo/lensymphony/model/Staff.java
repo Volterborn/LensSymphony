@@ -1,5 +1,6 @@
 package fr.univartois.butinfo.lensymphony.model;
 
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import fr.univartois.butinfo.lensymphony.notes.Note;
@@ -27,11 +28,10 @@ public class Staff implements Iterable<Note> {
     /**
      * Creates a new Staff.
      *
-     * @param notes The list of notes.
      * @param instrument The instrument.
      */
-    public Staff(List<Note> notes, Instrument instrument) {
-        this.notes = notes;
+    public Staff(Instrument instrument) {
+        this.notes = new ArrayList<Note>();
         this.instrument = instrument;
     }
 
@@ -42,6 +42,11 @@ public class Staff implements Iterable<Note> {
      */
     public Instrument getInstrument() {
         return instrument;
+    }
+
+    public void addNote(Note note) {
+        //TODO: vérifier que la note n'est pas nulle
+        notes.add(note);
     }
 
     /**
