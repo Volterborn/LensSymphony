@@ -20,13 +20,14 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Unit test class for the {@link Staff} class.
  * Verifies the constructor, getters, and the Iterable<Note> implementation.
+ * UPDATED for the constructor Staff(Instrument) and addNote(Note).
  */
 class StaffTest {
 
     private Note note1;
     private Note note2;
     private Note rest;
-    private List<Note> noteList;
+    private List<Note> noteList; // Used for comparison
     private final Instrument instrument = Instrument.PIANO;
 
     @BeforeEach
@@ -35,6 +36,7 @@ class StaffTest {
         note2 = new NoteMusic(NotePitch.of(PitchClass.E, 4), NoteValue.QUARTER);
         rest = new Rest(NoteValue.HALF);
 
+        // This list serves as a reference for assertions
         noteList = List.of(note1, note2, rest);
     }
 
@@ -42,7 +44,8 @@ class StaffTest {
     @DisplayName("Test constructor and getInstrument getter")
     void testStaffConstructorAndGetter() {
         // Arrange
-        Staff staff = new Staff(noteList, instrument);
+        // Use the corrected constructor
+        Staff staff = new Staff(instrument);
 
         // Act
         Instrument actualInstrument = staff.getInstrument();
@@ -55,7 +58,13 @@ class StaffTest {
     @DisplayName("Test the iterator provides all notes in order")
     void testStaffIterator() {
         // Arrange
-        Staff staff = new Staff(noteList, instrument);
+        // Use the corrected constructor
+        Staff staff = new Staff(instrument);
+        // Add notes using the new method
+        staff.addNote(note1);
+        staff.addNote(note2);
+        staff.addNote(rest);
+
         List<Note> iteratedNotes = new ArrayList<>();
 
         // Act
@@ -74,7 +83,8 @@ class StaffTest {
     @DisplayName("Test the iterator with an empty staff")
     void testEmptyStaffIterator() {
         // Arrange
-        Staff emptyStaff = new Staff(Collections.emptyList(), instrument);
+        // Use the corrected constructor (this creates an empty staff)
+        Staff emptyStaff = new Staff(instrument);
 
         // Act
         Iterator<Note> iterator = emptyStaff.iterator();
@@ -87,7 +97,25 @@ class StaffTest {
     @Test
     @DisplayName("Test that the iterator() method is not null")
     void testIteratorIsNotNull() {
-        Staff staff = new Staff(noteList, instrument);
+        // Arrange
+        // Use the corrected constructor
+        Staff staff = new Staff(instrument);
+        staff.addNote(note1); // Add a note to be sure
+
+        // Act & Assert
         assertNotNull(staff.iterator());
     }
+
+    @Test
+    @DisplayName("Test addNote throws exception for null note")
+    void testAddNullNote() {
+        // Arrange
+        Staff staff = new Staff(instrument);
+
+
+        assertThrows(NullPointerException.class, () -> {
+            staff.addNote(null);
+        });
+    }
+
 }

@@ -31,7 +31,10 @@ public class Staff implements Iterable<Note> {
      * @param instrument The instrument.
      */
     public Staff(Instrument instrument) {
-        this.notes = new ArrayList<Note>();
+        if (instrument == null) {
+            throw new NullPointerException("Instrument cannot be null");
+        }
+        this.notes = new ArrayList<>();
         this.instrument = instrument;
     }
 
@@ -44,8 +47,16 @@ public class Staff implements Iterable<Note> {
         return instrument;
     }
 
+    /**
+     * Adds a note to this staff.
+     *
+     * @param note The note to add.
+     * @throws NullPointerException if the note is null.
+     */
     public void addNote(Note note) {
-        //TODO: vérifier que la note n'est pas nulle
+        if (note == null) {
+            throw new NullPointerException("Note cannot be null");
+        }
         notes.add(note);
     }
 
