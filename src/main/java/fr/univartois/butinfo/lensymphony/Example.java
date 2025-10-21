@@ -110,10 +110,9 @@
 //                noteFactory.createNote(NotePitch.of(PitchClass.A, 4), NoteValue.EIGHTH),
 //                noteFactory.createNote(NotePitch.of(PitchClass.G, 4), NoteValue.HALF));
 //
-//        // Synthesizing and playing the melody.
-//        //MusicSynthesizer musicSynthetizer = new SimpleMusicSynthesizer(100, notes, noteSynthesizer);
-//        //musicSynthetizer.synthesize();
-//        //musicSynthetizer.play();
+//        MusicSynthesizer musicSynthetizer = new SimpleMusicSynthesizer(100, notes, noteSynthesizer);
+//        musicSynthetizer.synthesize();
+//        musicSynthetizer.play();
 //    }
 //
 //}

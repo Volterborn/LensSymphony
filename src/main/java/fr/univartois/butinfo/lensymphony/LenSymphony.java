@@ -55,18 +55,18 @@ public final class LenSymphony {
             throw new IllegalArgumentException("MusicXML file is required as single argument");
         }
 
-        // Parsing
         SAXParserFactory factory = SAXParserFactory.newInstance();
         SAXParser saxParser = factory.newSAXParser();
         MusicXMLSaxParser handler = new MusicXMLSaxParser(noteFactory);
         saxParser.parse(new File(args[0]), handler);
 
-        // Piece Creation
         int tempo = handler.getTempo();
         Map<String, List<Note>> parts = handler.getParts();
         List<Staff> staves = new ArrayList<>();
         for (List<Note> notesOfStaff : parts.values()) {
-            Staff staff = new Staff(Instrument.PURE_SOUND);
+
+            Staff staff = new Staff(Instrument.RICH_SYNTH);
+
             for (Note note : notesOfStaff) {
                 staff.addNote(note);
             }
@@ -74,26 +74,20 @@ public final class LenSymphony {
         }
         Piece piece = new Piece(tempo, staves);
 
-        // Synthesizing
-
-        // Create a list to hold each voice synthesizer
         List<MusicSynthesizer> voices = new ArrayList<>();
 
-        // Create one SimpleMusicSynthesizer FOR EACH staff
-        for (Staff staff : piece) { // 'piece' is Iterable<Staff>
-            // Create a synthesizer for this single staff
+
+        for (Staff staff : piece) {
+
             MusicSynthesizer oneVoice = new SimpleMusicSynthesizer(
                     (int) piece.getTempo(),
-                    staff, // 'staff' is Iterable<Note>
-                    staff.getInstrument().getSynthesizer() // Get the instrument's specific synthesizer
+                    staff,
+                    staff.getInstrument().getSynthesizer()
             );
             voices.add(oneVoice);
         }
 
-        // Create the Composite synthesizer from all the voices
         MusicSynthesizer musicSynthetizer = new CompositeMusicSynthesizer(voices);
-
-        // Synthesize and play the composite (which mixes all voices)
         musicSynthetizer.synthesize();
         musicSynthetizer.play();
     }
