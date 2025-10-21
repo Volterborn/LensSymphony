@@ -1,3 +1,5 @@
+import fr.univartois.butinfo.lensymphony.synthesizer.CompositeMusicSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.MusicSynthesizer;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
