@@ -2,18 +2,16 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import java.util.Arrays;
 
-import fr.univartois.butinfo.lensymphony.model.Piece;
-import fr.univartois.butinfo.lensymphony.model.Staff;
+// Removed imports for Piece and Staff
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
 /**
- * The SimpleMusicSynthesizer allows to synthesize a sequence of notes into an audio
- * stream.
- * The audio stream can be played or saved to a WAV file.
+ * The SimpleMusicSynthesizer allows to synthesize a SINGLE sequence of notes
+ * (like one staff) into an audio stream.
+ * (Modified for Sprint 3 to handle only one voice).
  *
  * @author Romain Wallon
- *
- * @version 0.1.1
+ * @version 0.1.2
  */
 public final class SimpleMusicSynthesizer implements MusicSynthesizer {
 
@@ -23,9 +21,19 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
     private static final double DEFAULT_VOLUME = 0.5;
 
     /**
-     * The complete musical piece to be synthesized.
+     * The tempo for this specific voice.
      */
-    private final Piece piece;
+    private final int tempo;
+
+    /**
+     * The sequence of notes for this specific voice (e.g., a Staff).
+     */
+    private final Iterable<Note> notes;
+
+    /**
+     * The NoteSynthesizer (e.g., PureSoundGenerator) to use for this voice.
+     */
+    private final NoteSynthesizer synthesizer;
 
     /**
      * The synthesized audio samples as a double array.
@@ -33,41 +41,35 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
     private double[] samples;
 
     /**
-     * Creates a new MusicSynthesizer.
+     * Creates a new MusicSynthesizer for a single voice/staff.
      *
-     * @param piece The complete musical piece to synthesize.
+     * @param tempo The tempo in beats per minute (BPM).
+     * @param notes The sequence of notes to synthesize.
+     * @param synthesizer The NoteSynthesizer to use for this voice's instrument.
      */
-    public SimpleMusicSynthesizer(Piece piece) {
-        this.piece = piece;
+    public SimpleMusicSynthesizer(int tempo, Iterable<Note> notes, NoteSynthesizer synthesizer) {
+        this.tempo = tempo;
+        this.notes = notes;
+        this.synthesizer = synthesizer;
         this.samples = new double[0];
     }
 
     /**
-     * Generates the audio samples for the entire piece.
-     * It iterates over each Staff, gets its specific Instrument and
-     * NoteSynthesizer, and synthesizes the notes for that staff.
+     * Generates the audio samples for this single voice.
+     * It iterates over the notes and uses the provided NoteSynthesizer.
      */
     @Override
     public void synthesize() {
-        int tempo = (int) piece.getTempo();
+        // Iterate over each note in this voice's sequence
+        for (Note note : notes) {
 
-        // Iterate over each staff in the piece
-        for (Staff staff : piece) {
+            // Synthesize the sound for this note
+            double[] noteSamples = synthesizer.synthesize(note, tempo, DEFAULT_VOLUME);
 
-            // Get the specific synthesizer for this staff's instrument
-            NoteSynthesizer synthesizer = staff.getInstrument().getSynthesizer();
-
-            // Iterate over each note in the current staff
-            for (Note note : staff) {
-
-                // Synthesize the sound for this note
-                double[] noteSamples = synthesizer.synthesize(note, tempo, DEFAULT_VOLUME);
-
-                // Append the note's samples to the global audio stream
-                int previousLength = samples.length;
-                samples = Arrays.copyOf(samples, samples.length + noteSamples.length);
-                System.arraycopy(noteSamples, 0, samples, previousLength, noteSamples.length);
-            }
+            // Append the note's samples to this voice's audio stream
+            int previousLength = samples.length;
+            samples = Arrays.copyOf(samples, samples.length + noteSamples.length);
+            System.arraycopy(noteSamples, 0, samples, previousLength, noteSamples.length);
         }
     }
 
