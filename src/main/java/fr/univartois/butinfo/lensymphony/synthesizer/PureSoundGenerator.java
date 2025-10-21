@@ -7,13 +7,32 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * interface that produces a sound for a given note.
  * The sound is modeled by a sine wave.
  *
+ * This class is implemented as a Singleton.
+ *
  */
-public class PureSoundGenerator implements NoteSynthesizer {
+public final class PureSoundGenerator implements NoteSynthesizer {
+
+    /**
+     * The single instance of this class (Singleton pattern).
+     * This is the instance you should use everywhere.
+     */
+    public static final PureSoundGenerator instance = new PureSoundGenerator();
+
+    /**
+     * Private constructor to prevent direct instantiation (Singleton pattern).
+     */
+    private PureSoundGenerator() {
+        // Private constructor
+    }
+
+    public static NoteSynthesizer getInstance() {
+        return instance;
+    }
+
 
     /**
      * Synthesizes a given Note into a pure sine sound.
-     * 
-     * @param note The note to synthesize.
+     * * @param note The note to synthesize.
      * @param tempo The tempo in beats per minute (BPM).
      * @param volume The volume level for the note (0.0 to 1.0).
      * @return The synthesized sound, as an array of samples.

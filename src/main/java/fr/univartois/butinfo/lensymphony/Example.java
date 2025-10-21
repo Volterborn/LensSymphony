@@ -53,7 +53,7 @@ public final class Example {
     /**
      * The note synthesizer used to synthesize notes.
      */
-    private static NoteSynthesizer noteSynthesizer = new PureSoundGenerator();
+    private static NoteSynthesizer noteSynthesizer = PureSoundGenerator.getInstance();
 
     /**
      * Disables instantiation.
