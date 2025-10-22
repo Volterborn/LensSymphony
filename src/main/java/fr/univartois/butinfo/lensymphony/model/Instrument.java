@@ -16,13 +16,13 @@ public enum Instrument {
     /**
      * A default piano instrument using a pure sound generator.
      */
-    PURE_SOUND(PureSoundGenerator.instance), // <-- CORRECTION : ' ; ' remplacé par ' , '
+    PURE_SOUND(PureSoundGenerator.instance),
 
     /**
      * AJOUT : A rich synthesizer instrument using 20 harmonics.
      * It decorates the PureSoundGenerator with the HarmonicsSynthesizer.
      */
-    RICH_SYNTH(new HarmonicsSynthesizer(PureSoundGenerator.instance, 20)); // <-- Le ';' est correct ici
+    RICH_SYNTH(new HarmonicsSynthesizer(PureSoundGenerator.instance, 20));
 
     /**
      * The note synthesizer used by this instrument.
