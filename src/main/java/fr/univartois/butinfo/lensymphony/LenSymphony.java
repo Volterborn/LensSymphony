@@ -16,7 +16,6 @@ import fr.univartois.butinfo.lensymphony.notes.AbstractNoteFactory;
 import fr.univartois.butinfo.lensymphony.notes.Note;
 import fr.univartois.butinfo.lensymphony.synthesizer.MusicSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SimpleMusicSynthesizer;
-// Import the new CompositeMusicSynthesizer
 import fr.univartois.butinfo.lensymphony.synthesizer.CompositeMusicSynthesizer;
 
 /**
@@ -25,7 +24,7 @@ import fr.univartois.butinfo.lensymphony.synthesizer.CompositeMusicSynthesizer;
  * This file must be provided as a command line argument to the application.
  *
  * @author Romain Wallon
- * @version 0.1.1
+ * @version 0.1.1 // (Tu devrais peut-être mettre à jour la version)
  */
 public final class LenSymphony {
 
@@ -63,14 +62,28 @@ public final class LenSymphony {
         int tempo = handler.getTempo();
         Map<String, List<Note>> parts = handler.getParts();
         List<Staff> staves = new ArrayList<>();
+
+        List<Instrument> instrumentCycle = List.of(
+                Instrument.PIANO,
+                Instrument.VIOLIN,
+                Instrument.FLUTE,
+                Instrument.GUITAR,
+                Instrument.RICH_SYNTH
+        );
+        int staffIndex = 0;
+
         for (List<Note> notesOfStaff : parts.values()) {
 
-            Staff staff = new Staff(Instrument.RICH_SYNTH);
+
+            Instrument assignedInstrument = instrumentCycle.get(staffIndex % instrumentCycle.size());
+            Staff staff = new Staff(assignedInstrument); // LIGNE MODIFIÉE: Utilise un instrument du cycle.
 
             for (Note note : notesOfStaff) {
                 staff.addNote(note);
             }
             staves.add(staff);
+
+            staffIndex++;
         }
         Piece piece = new Piece(tempo, staves);
 
