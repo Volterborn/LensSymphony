@@ -247,6 +247,66 @@ class Fermata implements Note {
     + getDecoration(tempo: int): int
 }
 
+class ComplexHarmonicsSynthesizer extends AbstractNoteSynthesizerDecorator {
+    - n: int
+    - h: IntUnaryOperator
+    - a: BiFunction<Integer, Double, Double>
+    + ComplexHarmonicsSynthesizer(decorated: NoteSynthesizer, n: int, h: IntUnaryOperator, a: BiFunction)
+}
+
+class ADSREnvelopeSynthesizer extends AbstractNoteSynthesizerDecorator {
+    - attackTime: double
+    - decayTime: double
+    - sustainLevel: double
+    - releaseTime: double
+    + ADSREnvelopeSynthesizer(decorated: NoteSynthesizer, attackTime: double, decayTime: double, sustainLevel: double, releaseTime: double)
+}
+
+class VibratoSynthesizer extends AbstractNoteSynthesizerDecorator {
+    - depth: double
+    - speed: double
+    + VibratoSynthesizer(decorated: NoteSynthesizer, depth: double, speed: double)
+}
+
+class NoiseSynthesizer extends AbstractNoteSynthesizerDecorator {
+    - noiseIntensity: double
+    - random: Random
+    + NoiseSynthesizer(decorated: NoteSynthesizer, noiseIntensity: double)
+}
+
+' (These might already exist, shown for connection clarity) '
+interface NoteSynthesizer
+abstract class AbstractNoteSynthesizerDecorator implements NoteSynthesizer {
+    # decoratedSynthesizer: NoteSynthesizer
+    # AbstractNoteSynthesizerDecorator(decoratedSynthesizer: NoteSynthesizer)
+}
+AbstractNoteSynthesizerDecorator o-- "1" NoteSynthesizer : decoratedSynthesizer
+
+class HarmonicsSynthesizer extends AbstractNoteSynthesizerDecorator {
+    - n: int
+    + HarmonicsSynthesizer(decorated: NoteSynthesizer, n: int)
+}
+
+enum Instrument {
+    + {static} VIOLIN
+    + {static} GUITAR
+    + {static} PIANO
+    + {static} FLUTE
+    - synthesizer: NoteSynthesizer
+    + getSynthesizer(): NoteSynthesizer
+}
+Instrument o-- "1" NoteSynthesizer : << uses >>
+
+class PureSoundGenerator implements NoteSynthesizer
+
+' (These are implicit in the Enum definition, not direct PlantUML links typically) '
+' Instrument ..> ComplexHarmonicsSynthesizer : << creates/uses >> '
+' Instrument ..> ADSREnvelopeSynthesizer : << creates/uses >> '
+' Instrument ..> VibratoSynthesizer : << creates/uses >> '
+' Instrument ..> NoiseSynthesizer : << creates/uses >> '
+' Instrument ..> HarmonicsSynthesizer : << creates/uses >> '
+' Instrument ..> PureSoundGenerator : << creates/uses >> '
+
 Example --> AbstractNoteFactory : << uses >>
 Example --> MusicXMLSaxParser : << uses >>
 Example --> NoteSynthesizer : << uses >>
@@ -258,7 +318,6 @@ Rest --> Note : << implements >>
 TiedNotes --> Note : << implements >>
 NoteDoted --> Note : << implements >>
 Fermata --> Note : << implements >>
-
 
 SimpleNoteFactory --> NoteMusic : << creates >>
 SimpleNoteFactory --> Rest : << creates >>
