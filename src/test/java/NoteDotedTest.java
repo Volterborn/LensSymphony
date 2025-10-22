@@ -14,7 +14,6 @@ public class NoteDotedTest {
         NoteMusic baseNote = new NoteMusic(pitch, value);
         Note dottedNote = new NoteDoted(baseNote);
         int tempo = 120;
-
         int baseDuration = baseNote.getDuration(tempo);
         int expectedDottedDuration = (int) (baseDuration * 1.5);
 
