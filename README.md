@@ -329,7 +329,6 @@ Staff o-- "*" Note
 Piece o-- "*" Staff
 Instrument --> NoteSynthesizer : << uses >>
 
-' Décorateur : NoteDoted "contient" une note décorée '
 NoteDoted o-- Note : decoratedNote
 ```
 
