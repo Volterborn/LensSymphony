@@ -1,4 +1,3 @@
-
 package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import fr.univartois.butinfo.lensymphony.notes.Note;
@@ -16,10 +15,7 @@ public class NoiseSynthesizer extends AbstractNoteSynthesizerDecorator {
 
     private final Random random = new Random();   // The random number generator.
 
-
-
     private final double noiseIntensity;   //   The intensity of the noise.
-
 
     /**
      * Creates a new NoiseSynthesizer.
@@ -45,9 +41,14 @@ public class NoiseSynthesizer extends AbstractNoteSynthesizerDecorator {
         // Get the original samples from the decorated synthesizer.
         double[] samples = super.synthesize(note, tempo, volume);
 
+        // If noise intensity is zero, no need to add noise.
+        if (noiseIntensity == 0.0) {
+            return samples;
+        }
+
         // Add white noise to each sample.
         for (int i = 0; i < samples.length; i++) {
-            double noise = (random.nextDouble() * 2 - 1) * noiseIntensity;
+            double noise = random.nextDouble(-this.noiseIntensity, this.noiseIntensity);
             samples[i] += noise;
         }
 

@@ -1,3 +1,4 @@
+
 import fr.univartois.butinfo.lensymphony.synthesizer.*;
 
 import fr.univartois.butinfo.lensymphony.notes.Note;
@@ -32,13 +33,14 @@ public class NoiseSynthesizerTest {
     }
 
     /**
-     * Tests that the NoiseSynthesizer adds noise to the samples.
+     * Tests that the NoiseSynthesizer adds noise to the samples within the correct bounds.
      */
     @Test
-    void testSynthesizeAddsNoise() {
+    void testSynthesizeAddsNoiseWithinBounds() {
         // Given
+        double noiseIntensity = 0.1;
         NoteSynthesizer mockSynthesizer = new MockNoteSynthesizer();
-        NoteSynthesizer noiseSynthesizer = new NoiseSynthesizer(mockSynthesizer, 0.1);
+        NoteSynthesizer noiseSynthesizer = new NoiseSynthesizer(mockSynthesizer, noiseIntensity);
         Note note = new NoteMusic(NotePitch.of(PitchClass.C, 4), NoteValue.QUARTER);
 
         // When
@@ -47,7 +49,14 @@ public class NoiseSynthesizerTest {
 
         // Then
         assertEquals(originalSamples.length, noisySamples.length, "The number of samples should not change.");
-        assertFalse(Arrays.equals(originalSamples, noisySamples), "The samples should have noise added and not be equal to the original.");
+        assertFalse(Arrays.equals(originalSamples, noisySamples), "The samples should have noise added.");
+
+        // Check that the noise is within the expected bounds for each sample.
+        for (int i = 0; i < originalSamples.length; i++) {
+            double noise = noisySamples[i] - originalSamples[i];
+            assertTrue(noise >= -noiseIntensity && noise < noiseIntensity, 
+                "Noise should be within [-intensity, +intensity)");
+        }
     }
 
     /**
