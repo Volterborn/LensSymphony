@@ -3,6 +3,7 @@ package fr.univartois.butinfo.lensymphony.model;
 import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicsSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundGenerator;
+import fr.univartois.butinfo.lensymphony.synthesizer.TriangleSynthesizer;
 
 import fr.univartois.butinfo.lensymphony.synthesizer.ADSREnvelopeSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.ComplexHarmonicsSynthesizer;
@@ -100,7 +101,13 @@ public enum Instrument {
                                     0.09, 0.0, 1.0, 0.3), // a, d, s, r
                             0.003), // b (noise)
                     0.01, 5.0) // p, v
-    );
+    ),
+
+    /**
+     * A triangle synthesizer.
+     * Uses the TriangleSynthesizer singleton.
+     */
+    TRIANGLE(TriangleSynthesizer.getInstance()); // <-- On utilise getInstance()
 
     // --- FIN DES AJOUTS ---
 
@@ -126,4 +133,6 @@ public enum Instrument {
     public NoteSynthesizer getSynthesizer() {
         return synthesizer;
     }
+
+    
 }

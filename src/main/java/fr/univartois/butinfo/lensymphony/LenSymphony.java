@@ -68,7 +68,8 @@ public final class LenSymphony {
                 Instrument.VIOLIN,
                 Instrument.FLUTE,
                 Instrument.GUITAR,
-                Instrument.RICH_SYNTH
+                Instrument.RICH_SYNTH,
+                Instrument.TRIANGLE
         );
         int staffIndex = 0;
 
