@@ -12,6 +12,8 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * The effect is controlled by two parameters:
  * - depth: how strong the vibration is.
  * - speed: how fast the vibration changes (in Hz).
+ * @author alexy Ringard
+ * @version 0.1.0
  */
 public class VibratoSynthesizer extends AbstractNoteSynthesizerDecorator {
 
@@ -50,23 +52,15 @@ public class VibratoSynthesizer extends AbstractNoteSynthesizerDecorator {
     public double[] synthesize(Note note, int tempo, double volume) {
         double[] samples = super.synthesize(note, tempo, volume);
         int numSamples = samples.length;
-
         for (int i = 0; i < numSamples; i++) {
             double t = i / (double) SAMPLE_RATE;
-
-            // Calculate the vibrato value using a sine wave
             double vibratoValue = depth * Math.sin(2 * Math.PI * speed * t);
-
-            // Add the vibrato to the original sample
             double newSample = samples[i] + vibratoValue;
-
-            // Keep values within [-1.0, 1.0]
             if (newSample > 1.0) {
                 newSample = 1.0;
             } else if (newSample < -1.0) {
                 newSample = -1.0;
             }
-
             samples[i] = newSample;
         }
         return samples;

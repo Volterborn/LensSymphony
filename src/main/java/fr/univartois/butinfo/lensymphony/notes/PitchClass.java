@@ -28,7 +28,6 @@ package fr.univartois.butinfo.lensymphony.notes;
  * Basically, it represents the possible names for a note, independently of its octave.
  *
  * @author Romain Wallon
- *
  * @version 0.1.0
  */
 public enum PitchClass {
