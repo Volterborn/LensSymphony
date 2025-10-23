@@ -90,6 +90,24 @@ public enum Instrument {
                                             5,
                                             (i) -> 2 * i - 1,
                                             (i, t) -> 1.0 / Math.pow(3, i - 1)),
+                                    0.09, 0.0, 1.0, 0.3), 
+                            0.003), 
+                    0.01, 5.0) 
+    ),
+
+    /**
+     * A snare drum synthesizer.
+     * Uses the SnareDrumSynthesizer singleton.
+     */
+    SNARE_DRUM(SnareDrumSynthesizer.getInstance()),
+            new VibratoSynthesizer(
+                    new NoiseSynthesizer(
+                            new ADSREnvelopeSynthesizer(
+                                    new ComplexHarmonicsSynthesizer(
+                                            PureSoundGenerator.instance,
+                                            5,
+                                            (i) -> 2 * i - 1,
+                                            (i, t) -> 1.0 / Math.pow(3, i - 1)),
                                     0.09, 0.0, 1.0, 0.3),
                             0.003),
                     0.01, 5.0)
@@ -118,7 +136,6 @@ public enum Instrument {
 
     /**
      * Returns the note synthesizer for this instrument.
-     *
      * @return The note synthesizer.
      */
     public NoteSynthesizer getSynthesizer() {

@@ -17,7 +17,7 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
     /**
      * The default volume level for the notes.
      */
-    private static final double DEFAULT_VOLUME = 1;
+    private static final double DEFAULT_VOLUME = 1.0;
 
     /**
      * The tempo for this specific voice.
