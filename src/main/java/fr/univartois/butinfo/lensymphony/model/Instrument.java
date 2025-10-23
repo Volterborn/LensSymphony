@@ -101,7 +101,7 @@ public enum Instrument {
      * A triangle synthesizer.
      * Uses the TriangleSynthesizer singleton.
      */
-    TRIANGLE(TriangleSynthesizer.getInstance()), // <-- On utilise getInstance()
+    TRIANGLE(TriangleSynthesizer.getInstance()),
 
     /**
      * A snare drum synthesizer.
