@@ -77,7 +77,7 @@ public final class CymbalSynthesizer implements NoteSynthesizer {
             if (t < ATTACK_DURATION) {
                 envelope = t / ATTACK_DURATION;
             } else {
-                envelope = Math.exp((ATTACK_DURATION - t) / DECAY_DURATION);
+                envelope = Math.exp((ATTACK_DURATION - t) / (DECAY_DURATION/6));
             }
             double noise = (this.random.nextDouble() * 2.0) - 1.0;
             double highFreqTone = Math.sin(4000 * Math.PI * t); // 2000 Hz wave
