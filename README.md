@@ -277,6 +277,36 @@ class NoiseSynthesizer extends AbstractNoteSynthesizerDecorator {
     + NoiseSynthesizer(decorated: NoteSynthesizer, noiseIntensity: double)
 }
 
+class BassDrumSynthesizer implements NoteSynthesizer {
+    + BassDrumSynthesizer()
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+class SnareDrumSynthesizer implements NoteSynthesizer {
+    + SnareDrumSynthesizer()
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+class CymbalSynthesizer implements NoteSynthesizer {
+    + CymbalSynthesizer()
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+class TriangleSynthesizer implements NoteSynthesizer {
+    + TriangleSynthesizer()
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+class TimpaniSynthesizer implements NoteSynthesizer {
+    + TimpaniSynthesizer()
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+class XylophoneSynthesizer implements NoteSynthesizer {
+    + XylophoneSynthesizer()
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+
 ' Relations/uses '
 Example --> AbstractNoteFactory : << uses >>
 Example --> MusicXMLSaxParser : << uses >>
