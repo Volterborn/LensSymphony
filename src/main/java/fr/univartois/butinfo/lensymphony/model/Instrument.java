@@ -115,6 +115,11 @@ public enum Instrument {
      */
     BASS_DRUM(BassDrumSynthesizer.getInstance()),
 
+    /**
+     * A xylophone synthesizer.
+     * Uses the XylophoneSynthesizer singleton.
+     */
+    XYLOPHONE(XylophoneSynthesizer.getInstance()),
 
     Timpani(TimpaniSynthesizer.getInstance());
 
