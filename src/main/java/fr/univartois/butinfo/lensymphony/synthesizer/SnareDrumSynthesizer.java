@@ -1,0 +1,88 @@
+package fr.univartois.butinfo.lensymphony.synthesizer;
+
+import fr.univartois.butinfo.lensymphony.notes.Note;
+import fr.univartois.butinfo.lensymphony.notes.Rest;
+import java.util.Random;
+
+/**
+ * A NoteSynthesizer strategy for simulating a snare drum sound.
+ *
+ * This class implements the Singleton pattern as suggested by the sprint.
+ * The sound is generated using filtered white noise with a specific envelope,
+ * as defined in Sprint 5[cite: 263, 270].
+ *
+ * As an atonal instrument, it produces silence when a Rest is provided.
+ *
+ * @author Damien Chirez
+ * @version 0.5.0
+ */
+public final class SnareDrumSynthesizer implements NoteSynthesizer {
+
+    /**
+     * The single instance of this class (Singleton pattern).
+     */
+    private static final SnareDrumSynthesizer INSTANCE = new SnareDrumSynthesizer();
+
+    /**
+     * The duration of the attack phase in seconds.
+     * This is the 'a' parameter in the envelope formula.
+     */
+    private static final double ATTACK_DURATION = 0.005; // 5ms
+
+    /**
+     * A shared random number generator for the noise.
+     */
+    private final Random random = new Random();
+
+    /**
+     * Private constructor to prevent instantiation (Singleton pattern).
+     */
+    private SnareDrumSynthesizer() {
+    }
+
+    /**
+     * Returns the single instance of the SnareDrumSynthesizer.
+     *
+     * @return The singleton instance.
+     */
+    public static SnareDrumSynthesizer getInstance() {
+        return INSTANCE;
+    }
+
+    /**
+     * Synthesizes the sound for a given note.
+     * If the note is a Rest, this method returns an array of silence.
+     *
+     * @param note The note to synthesize.
+     * @param tempo The tempo in beats per minute (BPM).
+     * @param volume The volume level (0.0 to 1.0).
+     * @return An array of audio samples representing the synthesized note.
+     */
+    @Override
+    public double[] synthesize(Note note, int tempo, double volume) {
+        // 1. Calculate duration and number of samples
+        double durationInSeconds = note.getDuration(tempo) / 1000.0;
+        int numSamples = (int) (durationInSeconds * SAMPLE_RATE);
+        double[] samples = new double[numSamples];
+
+        if (note instanceof Rest) {
+            return samples;
+        }
+
+        for (int i = 0; i < numSamples; i++) {
+            double t = i / (double) SAMPLE_RATE;
+            double envelope;
+
+            if (t < ATTACK_DURATION) {
+                envelope = t / ATTACK_DURATION;
+            } else {
+                envelope = Math.exp(15 * (ATTACK_DURATION - t));
+            }
+
+            double noise = (this.random.nextDouble() * 2.0) - 1.0;
+            samples[i] = volume * envelope * noise;
+        }
+
+        return samples;
+    }
+}

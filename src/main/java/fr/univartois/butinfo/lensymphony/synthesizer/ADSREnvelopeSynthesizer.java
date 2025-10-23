@@ -11,7 +11,7 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * The parameters for attack, decay, and release are given as percentages of the
  * [cite_start]total note duration, while sustain is a volume level (0.0 to 1.0)[cite: 428].
  *
- * @author Your Name
+ * @author Damien Chirez
  * @version 0.1.0
  */
 public class ADSREnvelopeSynthesizer extends AbstractNoteSynthesizerDecorator {
