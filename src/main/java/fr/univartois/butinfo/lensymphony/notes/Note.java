@@ -28,7 +28,6 @@ package fr.univartois.butinfo.lensymphony.notes;
  * their frequency and duration (w.r.t. a given tempo).
  *
  * @author Romain Wallon
- *
  * @version 0.1.0
  */
 public interface Note {

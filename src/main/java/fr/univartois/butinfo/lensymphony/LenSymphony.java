@@ -24,7 +24,7 @@ import fr.univartois.butinfo.lensymphony.synthesizer.CompositeMusicSynthesizer;
  * This file must be provided as a command line argument to the application.
  *
  * @author Romain Wallon
- * @version 0.1.1 // (Tu devrais peut-être mettre à jour la version)
+ * @version 0.1.1
  */
 public final class LenSymphony {
 
@@ -69,38 +69,31 @@ public final class LenSymphony {
                 Instrument.FLUTE,
                 Instrument.GUITAR,
                 Instrument.RICH_SYNTH,
+                Instrument.CYMBAL,
+                Instrument.SNARE_DRUM,
+                Instrument.BASS_DRUM,
                 Instrument.TRIANGLE
         );
         int staffIndex = 0;
 
         for (List<Note> notesOfStaff : parts.values()) {
-
-
             Instrument assignedInstrument = instrumentCycle.get(staffIndex % instrumentCycle.size());
-            Staff staff = new Staff(assignedInstrument); // LIGNE MODIFIÉE: Utilise un instrument du cycle.
+            Staff staff = new Staff(assignedInstrument);
 
             for (Note note : notesOfStaff) {
                 staff.addNote(note);
             }
             staves.add(staff);
-
             staffIndex++;
         }
         Piece piece = new Piece(tempo, staves);
 
         List<MusicSynthesizer> voices = new ArrayList<>();
 
-
         for (Staff staff : piece) {
-
-            MusicSynthesizer oneVoice = new SimpleMusicSynthesizer(
-                    (int) piece.getTempo(),
-                    staff,
-                    staff.getInstrument().getSynthesizer()
-            );
+            MusicSynthesizer oneVoice = new SimpleMusicSynthesizer((int) piece.getTempo(), staff, staff.getInstrument().getSynthesizer());
             voices.add(oneVoice);
         }
-
         MusicSynthesizer musicSynthetizer = new CompositeMusicSynthesizer(voices);
         musicSynthetizer.synthesize();
         musicSynthetizer.play();

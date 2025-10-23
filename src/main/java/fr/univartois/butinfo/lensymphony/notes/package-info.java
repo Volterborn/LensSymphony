@@ -4,7 +4,6 @@
  * duration.
  *
  * @author Romain Wallon
- *
  * @version 0.1.0
  */
 

@@ -10,6 +10,7 @@ synthesize the sound of a complete musical piece using virtual instruments.
 This library is composed of the following classes:
 
 ```plantuml
+@startuml
 hide empty members
 
 ' -------------------- '
@@ -26,8 +27,8 @@ enum NoteValue {
     + {static} SIXTY_FOURTH
     + {static} ONE_HUNDRED_TWENTY_EIGHTH
     + {static} TWO_HUNDRED_FIFTY_SIXTH
-    - fractionOfWhole
-    - type
+    - fractionOfWhole: double
+    - type: String
 
     ~ NoteValue(fractionOfWhole: double, type: String)
     + duration(tempo: int): int
@@ -78,7 +79,7 @@ interface AbstractNoteFactory {
     + {abstract} createDottedNote(note: Note): Note
     + {abstract} createFermataOn(note: Note): Note
     + {abstract} createTiedNotes(notes: Note[]): Note
-    + {abstract} createTiedNotes(notes: List<Note>): Note
+    + {abstract} createTiedNotesFromList(notes: List<Note>): Note
 }
 
 NotePitch o-- PitchClass
@@ -121,7 +122,7 @@ class SimpleMusicSynthesizer implements MusicSynthesizer {
     - tempo: int
     - samples: double[]
 
-    + SimpleMusicSynthesizer(tempo: int, notes: Iterable<Note>, synthetizer: NoteSynthesizer)
+    + SimpleMusicSynthesizer(tempo: int, notes: Iterable<Note>, synthesizer: NoteSynthesizer)
     + synthesize(): void
     + getSamples(): double[]
 }
@@ -137,7 +138,6 @@ class Example {
     - {static} noteFactory: AbstractNoteFactory
     - {static} noteSynthesizer: NoteSynthesizer
     + {static} main(args: String[]): void
-    
 }
 
 class LenSymphony {
@@ -145,12 +145,12 @@ class LenSymphony {
     - {static} noteSynthesizer: NoteSynthesizer
     + LenSymphony()
     + {static} main(args: String[]): void
-    }
+}
 
 class SimpleNoteFactory implements AbstractNoteFactory {
     + {static} INSTANCE: SimpleNoteFactory
     + SimpleNoteFactory()
-    + {static} getInstance() : INSTANCE
+    + {static} getInstance(): SimpleNoteFactory
     + createNote(pitch: NotePitch, value: NoteValue): Note
     + createRest(value: NoteValue): Note
     + createDottedNote(note: Note): Note
@@ -176,59 +176,38 @@ class NoteMusic implements Note {
 class PureSoundGenerator implements NoteSynthesizer {
     + {static} INSTANCE: PureSoundGenerator
     + synthesize(note: Note, tempo: int, volume: double): double[]
-    
 }
 
 class NoteDoted implements Note {
-    - decoratedNote : Note
-    + getFrequency : double 
+    - decoratedNote: Note
     + NoteDoted(decoratedNote: Note)
-    + getDuration(tempo: int) : int
+    + getFrequency(): double
+    + getDuration(tempo: int): int
 }
 
 class TiedNotes implements Note {
     - notes: List<Note>
-    + getFrequency: double
-    + getDuration(tempo: int): int
-    + getNotes(): List<Note> 
     + TiedNotes(notes: List<Note>)
+    + getFrequency(): double
+    + getDuration(tempo: int): int
+    + getNotes(): List<Note>
 }
 
 class Staff implements Iterable<Note> {
     - notes: List<Note>
     - instrument: Instrument
-    + staff(instrument: Instrument)
+    + Staff(instrument: Instrument)
     + getInstrument(): Instrument
-    + addNote(note: Note): 
-    + iterator: Iterator<Note>
+    + addNote(note: Note): void
+    + iterator(): Iterator<Note>
 }
 
-class CompositeMusicSynthesizer implements NoteSynthesizer{
-    - synthesizers : List<MusicSynthesizer>
-    - samples : double
+class CompositeMusicSynthesizer implements NoteSynthesizer {
+    - synthesizers: List<MusicSynthesizer>
+    - samples: double[]
     + CompositeMusicSynthesizer(synthesizers: List<MusicSynthesizer>)
-    + synthesize(): void
+    + synthesize(note: Note, tempo: int, volume: double): double[]
     + getSamples(): double[]
-
-}
-
-class Piece {
-    - tempo: double
-    - staves: List<Staff>
-    + Piece(tempo:double, staves:List<Staff>)
-    + getTempo(): Tempo
-    + getStaves(): List<staves>
-    + iterator(): iterator<staves> 
-}
-
-
-
-enum Instrument {
-    + PIANO 
-    + PURE_SOUND
-    + RICH_SYNTH
-    + Instrument(synthetizer: NoteSynthetizer)
-    + getSynthesizer(): NoteSynthetizer
 }
 
 class Piece {
@@ -237,14 +216,38 @@ class Piece {
     + Piece(tempo: double, staves: List<Staff>)
     + getTempo(): double
     + getStaves(): List<Staff>
+    + iterator(): Iterator<Staff>
 }
 
+' Fermata class was referenced but missing; define it '
 class Fermata implements Note {
-    - decoratedNote :Note
+    - decoratedNote: Note
     - DURATION_MULTIPLIER: double
-    + Fermata(decoratedNote: Note) 
+    + Fermata(decoratedNote: Note)
     + getFrequency(): double
-    + getDecoration(tempo: int): int
+    + getDuration(tempo: int): int
+}
+
+enum Instrument {
+    + {static} VIOLIN
+    + {static} GUITAR
+    + {static} PIANO
+    + {static} FLUTE
+    - synthesizer: NoteSynthesizer
+    + getSynthesizer(): NoteSynthesizer
+}
+Instrument o-- "1" NoteSynthesizer : << uses >>
+
+' Decorator base '
+abstract class AbstractNoteSynthesizerDecorator implements NoteSynthesizer {
+    # decoratedSynthesizer: NoteSynthesizer
+    # AbstractNoteSynthesizerDecorator(decoratedSynthesizer: NoteSynthesizer)
+}
+AbstractNoteSynthesizerDecorator o-- "1" NoteSynthesizer : decoratedSynthesizer
+
+class HarmonicsSynthesizer extends AbstractNoteSynthesizerDecorator {
+    - n: int
+    + HarmonicsSynthesizer(decorated: NoteSynthesizer, n: int)
 }
 
 class ComplexHarmonicsSynthesizer extends AbstractNoteSynthesizerDecorator {
@@ -274,45 +277,14 @@ class NoiseSynthesizer extends AbstractNoteSynthesizerDecorator {
     + NoiseSynthesizer(decorated: NoteSynthesizer, noiseIntensity: double)
 }
 
-' (These might already exist, shown for connection clarity) '
-interface NoteSynthesizer
-abstract class AbstractNoteSynthesizerDecorator implements NoteSynthesizer {
-    # decoratedSynthesizer: NoteSynthesizer
-    # AbstractNoteSynthesizerDecorator(decoratedSynthesizer: NoteSynthesizer)
-}
-AbstractNoteSynthesizerDecorator o-- "1" NoteSynthesizer : decoratedSynthesizer
-
-class HarmonicsSynthesizer extends AbstractNoteSynthesizerDecorator {
-    - n: int
-    + HarmonicsSynthesizer(decorated: NoteSynthesizer, n: int)
-}
-
-enum Instrument {
-    + {static} VIOLIN
-    + {static} GUITAR
-    + {static} PIANO
-    + {static} FLUTE
-    - synthesizer: NoteSynthesizer
-    + getSynthesizer(): NoteSynthesizer
-}
-Instrument o-- "1" NoteSynthesizer : << uses >>
-
-class PureSoundGenerator implements NoteSynthesizer
-
-' (These are implicit in the Enum definition, not direct PlantUML links typically) '
-' Instrument ..> ComplexHarmonicsSynthesizer : << creates/uses >> '
-' Instrument ..> ADSREnvelopeSynthesizer : << creates/uses >> '
-' Instrument ..> VibratoSynthesizer : << creates/uses >> '
-' Instrument ..> NoiseSynthesizer : << creates/uses >> '
-' Instrument ..> HarmonicsSynthesizer : << creates/uses >> '
-' Instrument ..> PureSoundGenerator : << creates/uses >> '
-
+' Relations/uses '
 Example --> AbstractNoteFactory : << uses >>
 Example --> MusicXMLSaxParser : << uses >>
 Example --> NoteSynthesizer : << uses >>
 LenSymphony --> AbstractNoteFactory : << uses >>
 LenSymphony --> MusicXMLSaxParser : << uses >>
 LenSymphony --> NoteSynthesizer : << uses >>
+
 NoteMusic --> Note : << implements >>
 Rest --> Note : << implements >>
 TiedNotes --> Note : << implements >>
@@ -323,13 +295,22 @@ SimpleNoteFactory --> NoteMusic : << creates >>
 SimpleNoteFactory --> Rest : << creates >>
 SimpleNoteFactory --> NoteDoted : << creates >>
 SimpleNoteFactory --> TiedNotes : << creates >>
-SimpleNoteFactory --> Fermata : <<creates>>
+SimpleNoteFactory --> Fermata : << creates >>
 
 Staff o-- "*" Note
 Piece o-- "*" Staff
 Instrument --> NoteSynthesizer : << uses >>
 
+' explicit relations to show NoteValue usage '
+NoteMusic --> NoteValue : value
+Rest --> NoteValue : value
+SimpleNoteFactory ..> NoteValue : uses
+AbstractNoteFactory ..> NoteValue : uses
+TiedNotes ..> NoteValue
+
 NoteDoted o-- Note : decoratedNote
+
+@enduml
 ```
 
 ## Feature list
