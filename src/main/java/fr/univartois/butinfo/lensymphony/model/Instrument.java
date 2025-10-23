@@ -8,6 +8,8 @@ import fr.univartois.butinfo.lensymphony.synthesizer.*;
  *
  * @author Damien Chirez
  * @author Gauthier De Massary (pour les ajouts du Sprint 4)
+ * @author Matheo Maroille
+ * @author Alexy Ringard
  * @version 0.1.0
  */
 public enum Instrument {

@@ -12,7 +12,7 @@ import fr.univartois.butinfo.lensymphony.notes.Rest;
  *
  * As an atonal instrument, it produces silence when a Rest is provided.
  *
- * @author [Ton Nom / Nom du Groupe]
+ * @author Matheo Maroille
  * @version 0.5.0
  */
 public final class BassDrumSynthesizer implements NoteSynthesizer {

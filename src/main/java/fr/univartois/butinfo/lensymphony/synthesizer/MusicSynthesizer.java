@@ -41,7 +41,6 @@ import javax.sound.sampled.SourceDataLine;
  * of notes.
  *
  * @author Romain Wallon
- *
  * @version 0.1.0
  */
 public interface MusicSynthesizer {

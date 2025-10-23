@@ -2,7 +2,6 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import java.util.Arrays;
 
-// Removed imports for Piece and Staff
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
 /**
@@ -18,7 +17,7 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
     /**
      * The default volume level for the notes.
      */
-    private static final double DEFAULT_VOLUME = 0.5;
+    private static final double DEFAULT_VOLUME = 1;
 
     /**
      * The tempo for this specific voice.
