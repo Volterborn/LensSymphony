@@ -65,7 +65,7 @@ public final class SnareDrumSynthesizer implements NoteSynthesizer {
         int numSamples = (int) (durationInSeconds * SAMPLE_RATE);
         double[] samples = new double[numSamples];
 
-        if (note instanceof Rest) {
+        if (note.getFrequency() == 0 ) {
             return samples;
         }
 
@@ -79,7 +79,7 @@ public final class SnareDrumSynthesizer implements NoteSynthesizer {
                 envelope = Math.exp(15 * (ATTACK_DURATION - t));
             }
 
-            double noise = (this.random.nextDouble() * 2.0) - 1.0;
+            double noise = this.random.nextDouble(-1 ,1);
             samples[i] = volume * envelope * noise;
         }
 

@@ -119,7 +119,9 @@ public enum Instrument {
      * A xylophone synthesizer.
      * Uses the XylophoneSynthesizer singleton.
      */
-    XYLOPHONE(XylophoneSynthesizer.getInstance());
+    XYLOPHONE(XylophoneSynthesizer.getInstance()),
+
+    Timpani(TimpaniSynthesizer.getInstance());
 
     /**
      * The note synthesizer used by this instrument.
