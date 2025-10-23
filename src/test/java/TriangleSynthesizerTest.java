@@ -55,6 +55,6 @@ class TriangleSynthesizerTest {
 
         double[] samples = synthesizer.synthesize(rest, 120, 1.0);
 
-        assertEquals(0, samples.length, "A rest should produce.");
+        assertEquals(0, samples.length, "A rest should be produced.");
     }
 }
