@@ -113,7 +113,13 @@ public enum Instrument {
      * A bass drum synthesizer.
      * Uses the BassDrumSynthesizer singleton.
      */
-    BASS_DRUM(BassDrumSynthesizer.getInstance());
+    BASS_DRUM(BassDrumSynthesizer.getInstance()),
+
+    /**
+     * A xylophone synthesizer.
+     * Uses the XylophoneSynthesizer singleton.
+     */
+    XYLOPHONE(XylophoneSynthesizer.getInstance());
 
     /**
      * The note synthesizer used by this instrument.
