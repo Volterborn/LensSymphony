@@ -71,6 +71,7 @@ public final class LenSymphony {
                 Instrument.BASS_DRUM,
                 Instrument.CYMBAL
         );
+
         int staffIndex = 0;
 
         for (List<Note> notesOfStaff : parts.values()) {
