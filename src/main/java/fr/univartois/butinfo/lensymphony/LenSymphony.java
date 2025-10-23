@@ -72,7 +72,8 @@ public final class LenSymphony {
                 Instrument.CYMBAL,
                 Instrument.SNARE_DRUM,
                 Instrument.BASS_DRUM,
-                Instrument.TRIANGLE
+                Instrument.TRIANGLE,
+                Instrument.XYLOPHONE
         );
         int staffIndex = 0;
 
