@@ -62,7 +62,7 @@ public final class TriangleSynthesizer implements NoteSynthesizer {
 
             double timeDecay = Math.exp(-3 * t);
 
-            samples[i] = volume * timeDecay * (sampleSum / NUM_HARMONICS);
+            samples[i] = (volume*10) * timeDecay * (sampleSum / NUM_HARMONICS);
         }
 
         return samples;

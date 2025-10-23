@@ -64,17 +64,14 @@ public final class LenSymphony {
         List<Staff> staves = new ArrayList<>();
 
         List<Instrument> instrumentCycle = List.of(
-                Instrument.PIANO,
-                Instrument.VIOLIN,
-                Instrument.FLUTE,
-                Instrument.GUITAR,
-                Instrument.RICH_SYNTH,
-                Instrument.CYMBAL,
+                Instrument.XYLOPHONE,
+                Instrument.XYLOPHONE,
+                Instrument.TRIANGLE,
                 Instrument.SNARE_DRUM,
                 Instrument.BASS_DRUM,
-                Instrument.TRIANGLE,
-                Instrument.XYLOPHONE
+                Instrument.CYMBAL
         );
+
         int staffIndex = 0;
 
         for (List<Note> notesOfStaff : parts.values()) {
