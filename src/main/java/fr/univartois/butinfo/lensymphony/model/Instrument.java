@@ -1,13 +1,6 @@
 package fr.univartois.butinfo.lensymphony.model;
 
-import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicsSynthesizer;
-import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
-import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundGenerator;
-
-import fr.univartois.butinfo.lensymphony.synthesizer.ADSREnvelopeSynthesizer;
-import fr.univartois.butinfo.lensymphony.synthesizer.ComplexHarmonicsSynthesizer;
-import fr.univartois.butinfo.lensymphony.synthesizer.NoiseSynthesizer;
-import fr.univartois.butinfo.lensymphony.synthesizer.VibratoSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.*;
 
 /**
  * The Instrument enum represents a musical instrument that can be played.
@@ -100,8 +93,9 @@ public enum Instrument {
                                     0.09, 0.0, 1.0, 0.3), // a, d, s, r
                             0.003), // b (noise)
                     0.01, 5.0) // p, v
-    );
+    ),
 
+    CYMBAL(CymbalSynthesizer.getInstance());
     // --- FIN DES AJOUTS ---
 
     /**
