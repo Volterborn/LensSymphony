@@ -10,6 +10,7 @@ synthesize the sound of a complete musical piece using virtual instruments.
 This library is composed of the following classes:
 
 ```plantuml
+@startuml
 hide empty members
 
 ' -------------------- '
@@ -218,6 +219,15 @@ class Piece {
     + iterator(): Iterator<Staff>
 }
 
+' Fermata class was referenced but missing; define it '
+class Fermata implements Note {
+    - decoratedNote: Note
+    - DURATION_MULTIPLIER: double
+    + Fermata(decoratedNote: Note)
+    + getFrequency(): double
+    + getDuration(tempo: int): int
+}
+
 enum Instrument {
     + {static} VIOLIN
     + {static} GUITAR
@@ -291,6 +301,7 @@ Staff o-- "*" Note
 Piece o-- "*" Staff
 Instrument --> NoteSynthesizer : << uses >>
 
+' explicit relations to show NoteValue usage '
 NoteMusic --> NoteValue : value
 Rest --> NoteValue : value
 SimpleNoteFactory ..> NoteValue : uses
@@ -298,6 +309,8 @@ AbstractNoteFactory ..> NoteValue : uses
 TiedNotes ..> NoteValue
 
 NoteDoted o-- Note : decoratedNote
+
+@enduml
 ```
 
 ## Feature list
