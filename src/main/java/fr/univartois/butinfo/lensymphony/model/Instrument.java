@@ -8,6 +8,8 @@ import fr.univartois.butinfo.lensymphony.synthesizer.*;
  *
  * @author Damien Chirez
  * @author Gauthier De Massary (pour les ajouts du Sprint 4)
+ * @author Matheo Maroille
+ * @author Alexy Ringard
  * @version 0.1.0
  */
 public enum Instrument {
@@ -23,8 +25,6 @@ public enum Instrument {
      */
     RICH_SYNTH(new HarmonicsSynthesizer(PureSoundGenerator.instance, 20)),
 
-    // --- AJOUTS DU SPRINT 4 ---
-
     /**
      * VIOLIN:
      * 1. 10 Harmonics
@@ -32,13 +32,13 @@ public enum Instrument {
      * 3. Vibrato (p=0.01, v=5)
      */
     VIOLIN(
-            new VibratoSynthesizer( // 3. Vibrato
-                    new ADSREnvelopeSynthesizer( // 2. ADSR
-                            new HarmonicsSynthesizer( // 1. Harmonics
+            new VibratoSynthesizer(
+                    new ADSREnvelopeSynthesizer(
+                            new HarmonicsSynthesizer(
                                     PureSoundGenerator.instance,
-                                    10), // 10 harmonics
-                            0.1, 0.2, 0.7, 0.3), // a, d, s, r
-                    0.01, 5.0) // p, v
+                                    10),
+                            0.1, 0.2, 0.7, 0.3),
+                    0.01, 5.0)
     ),
 
     /**
@@ -48,15 +48,15 @@ public enum Instrument {
      * 3. Vibrato (p=0.02, v=3)
      */
     GUITAR(
-            new VibratoSynthesizer( // 3. Vibrato
-                    new ADSREnvelopeSynthesizer( // 2. ADSR
-                            new ComplexHarmonicsSynthesizer( // 1. Complex Harmonics
-                                    PureSoundGenerator.instance, // Base
-                                    8, // n=8
-                                    (i) -> i, // h(i) = i
-                                    (i, t) -> 1.5 / i), // a(i,t) = 1.5 / i
-                            0.008, 0.05, 0.2, 2.5), // a, d, s, r
-                    0.02, 3.0) // p, v
+            new VibratoSynthesizer(
+                    new ADSREnvelopeSynthesizer(
+                            new ComplexHarmonicsSynthesizer(
+                                    PureSoundGenerator.instance,
+                                    8,
+                                    (i) -> i,
+                                    (i, t) -> 1.5 / i),
+                            0.008, 0.05, 0.2, 2.5),
+                    0.02, 3.0)
     ),
 
     /**
@@ -65,13 +65,13 @@ public enum Instrument {
      * 2. ADSR (a=0.01, d=0.3, s=0.2, r=0.5)
      */
     PIANO(
-            new ADSREnvelopeSynthesizer( // 2. ADSR
-                    new ComplexHarmonicsSynthesizer( // 1. Complex Harmonics
-                            PureSoundGenerator.instance, // Base
-                            10, // n=10
-                            (i) -> i, // h(i) = i
-                            (i, t) -> Math.exp(-2.0 * i * t) / i), // a(i,t) = exp(-2*i*t) / i
-                    0.01, 0.3, 0.2, 0.5) // a, d, s, r
+            new ADSREnvelopeSynthesizer(
+                    new ComplexHarmonicsSynthesizer(
+                            PureSoundGenerator.instance,
+                            10,
+                            (i) -> i,
+                            (i, t) -> Math.exp(-2.0 * i * t) / i),
+                    0.01, 0.3, 0.2, 0.5)
     ),
 
     /**
@@ -82,24 +82,42 @@ public enum Instrument {
      * 4. Vibrato (p=0.01, v=5)
      */
     FLUTE(
-            new VibratoSynthesizer( // 4. Vibrato
-                    new NoiseSynthesizer( // 3. Noise
-                            new ADSREnvelopeSynthesizer( // 2. ADSR
-                                    new ComplexHarmonicsSynthesizer( // 1. Complex Harmonics
-                                            PureSoundGenerator.instance, // Base
-                                            5, // n=5
-                                            (i) -> 2 * i - 1, // h(i) = 2i - 1 (odd)
-                                            (i, t) -> 1.0 / Math.pow(3, i - 1)), // a(i,t)
-                                    0.09, 0.0, 1.0, 0.3), // a, d, s, r
-                            0.003), // b (noise)
-                    0.01, 5.0) // p, v
+            new VibratoSynthesizer(
+                    new NoiseSynthesizer(
+                            new ADSREnvelopeSynthesizer(
+                                    new ComplexHarmonicsSynthesizer(
+                                            PureSoundGenerator.instance,
+                                            5,
+                                            (i) -> 2 * i - 1,
+                                            (i, t) -> 1.0 / Math.pow(3, i - 1)),
+                                    0.09, 0.0, 1.0, 0.3), 
+                            0.003), 
+                    0.01, 5.0) 
     ),
 
     /**
      * A snare drum synthesizer.
      * Uses the SnareDrumSynthesizer singleton.
      */
-    SNARE_DRUM(SnareDrumSynthesizer.getInstance());
+    SNARE_DRUM(SnareDrumSynthesizer.getInstance()),
+            new VibratoSynthesizer(
+                    new NoiseSynthesizer(
+                            new ADSREnvelopeSynthesizer(
+                                    new ComplexHarmonicsSynthesizer(
+                                            PureSoundGenerator.instance,
+                                            5,
+                                            (i) -> 2 * i - 1,
+                                            (i, t) -> 1.0 / Math.pow(3, i - 1)),
+                                    0.09, 0.0, 1.0, 0.3),
+                            0.003),
+                    0.01, 5.0)
+    ),
+
+    /**
+     * A bass drum synthesizer.
+     * Uses the BassDrumSynthesizer singleton.
+     */
+    BASS_DRUM(BassDrumSynthesizer.getInstance());
 
 
     /**
@@ -118,7 +136,6 @@ public enum Instrument {
 
     /**
      * Returns the note synthesizer for this instrument.
-     *
      * @return The note synthesizer.
      */
     public NoteSynthesizer getSynthesizer() {

@@ -30,7 +30,6 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * musical notes.
  *
  * @author Romain Wallon
- *
  * @version 0.1.0
  */
 public interface NoteSynthesizer {

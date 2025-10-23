@@ -6,7 +6,6 @@ package fr.univartois.butinfo.lensymphony.notes;
  * This fulfills the requirement to represent silences.
  *
  * @author Romain Wallon
- *
  * @version 0.1.0
  */
 public class Rest implements Note {

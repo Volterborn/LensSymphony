@@ -2,7 +2,6 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import java.util.Arrays;
 
-// Removed imports for Piece and Staff
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
 /**

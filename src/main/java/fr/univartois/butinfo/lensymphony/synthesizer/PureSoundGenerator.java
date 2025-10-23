@@ -9,6 +9,8 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  *
  * This class is implemented as a Singleton.
  *
+ * @author Gauthier De Massary
+ * @version 0.1.0
  */
 public final class PureSoundGenerator implements NoteSynthesizer {
 
