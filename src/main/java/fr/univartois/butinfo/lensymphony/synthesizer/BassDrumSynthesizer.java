@@ -62,7 +62,7 @@ public final class BassDrumSynthesizer implements NoteSynthesizer {
         double durationInSeconds = note.getDuration(tempo) / 1000.0;
         int numSamples = (int) (durationInSeconds * SAMPLE_RATE);
         double[] samples = new double[numSamples];
-        if (note instanceof Rest) {
+        if (note.getFrequency()== 0) {
             return samples;
         }
         for (int i = 0; i < numSamples; i++) {

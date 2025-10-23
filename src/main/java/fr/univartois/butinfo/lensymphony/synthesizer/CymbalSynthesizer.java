@@ -67,7 +67,7 @@ public final class CymbalSynthesizer implements NoteSynthesizer {
         double[] samples = new double[numSamples];
 
 
-        if (note instanceof Rest) {
+        if (note.getFrequency() == 0 ) {
             return samples;
         }
 
