@@ -87,13 +87,15 @@ public enum Instrument {
                             new ADSREnvelopeSynthesizer(
                                     new ComplexHarmonicsSynthesizer(
                                             PureSoundGenerator.instance,
-                                            5,
-                                            (i) -> 2 * i - 1,
+                                            5, 
+                                            (i) -> 2 * i - 1, 
                                             (i, t) -> 1.0 / Math.pow(3, i - 1)),
-                                    0.09, 0.0, 1.0, 0.3), 
-                            0.003), 
-                    0.01, 5.0) 
+                                    0.09, 0.0, 1.0, 0.3),
+                            0.003),
+                    0.01, 5.0)
     ),
+
+    CYMBAL(CymbalSynthesizer.getInstance()),
 
     /**
      * A snare drum synthesizer.
@@ -106,7 +108,6 @@ public enum Instrument {
      * Uses the BassDrumSynthesizer singleton.
      */
     BASS_DRUM(BassDrumSynthesizer.getInstance());
-
 
     /**
      * The note synthesizer used by this instrument.
