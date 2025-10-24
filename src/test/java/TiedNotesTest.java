@@ -61,6 +61,20 @@ class TiedNotesTest {
     }
 
     @Test
+    @DisplayName("Get Notes from TiedNotes returns the original list")
+    void testGetNotesReturnsOriginalList() {
+        // Arrange: Create a tie of note1 and note2
+        List<Note> notes = List.of(note1, note2);
+        TiedNotes tied = new TiedNotes(notes);
+
+        // Act: Retrieve the notes from the composite
+        List<Note> retrievedNotes = tied.getNotes();
+
+        // Assert: The retrieved list matches the original
+        assertEquals(notes, retrievedNotes);
+    }
+
+    @Test
     @DisplayName("The duration of a tie is the sum of the notes' durations")
     void testTiedNotesDurationIsSum() {
         // Arrange: Create a tie of note1 (500ms) and note2 (250ms)
