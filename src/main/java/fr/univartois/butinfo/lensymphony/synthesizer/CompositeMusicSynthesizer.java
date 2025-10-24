@@ -1,6 +1,5 @@
 package fr.univartois.butinfo.lensymphony.synthesizer;
 
-import java.util.Arrays;
 import java.util.List;
 
 /**

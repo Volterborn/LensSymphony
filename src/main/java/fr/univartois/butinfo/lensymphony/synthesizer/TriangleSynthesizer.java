@@ -19,7 +19,7 @@ public final class TriangleSynthesizer implements NoteSynthesizer {
 
     private static final TriangleSynthesizer INSTANCE = new TriangleSynthesizer();
 
-    private static final int NUM_HARMONICS = 6;
+    private static final int NUMHARMONICS = 6;
 
     private TriangleSynthesizer() {
     }
@@ -42,7 +42,7 @@ public final class TriangleSynthesizer implements NoteSynthesizer {
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         double durationInSeconds = note.getDuration(tempo) / 1000.0;
-        int numSamples = (int) (durationInSeconds * SAMPLE_RATE);
+        int numSamples = (int) (durationInSeconds * SAMPLERATE);
         double[] samples = new double[numSamples];
 
         if (note.getFrequency() == 0) {
@@ -50,10 +50,10 @@ public final class TriangleSynthesizer implements NoteSynthesizer {
         }
 
         for (int i = 0; i < numSamples; i++) {
-            double t = i / (double) SAMPLE_RATE;
+            double t = i / (double) SAMPLERATE;
             double sampleSum = 0.0;
 
-            for (int j = 1; j <= NUM_HARMONICS; j++) {
+            for (int j = 1; j <= NUMHARMONICS; j++) {
 
                 double amplitude = Math.exp(-5 * (0.5 + 0.3 * j));
                 double frequency = 2000 + 800 * j;
@@ -62,7 +62,7 @@ public final class TriangleSynthesizer implements NoteSynthesizer {
 
             double timeDecay = Math.exp(-3 * t);
 
-            samples[i] = (volume*10) * timeDecay * (sampleSum / NUM_HARMONICS);
+            samples[i] = (volume*10) * timeDecay * (sampleSum / NUMHARMONICS);
         }
 
         return samples;

@@ -37,7 +37,7 @@ public interface NoteSynthesizer {
     /**
      * The default audio sample rate in samples per second (Hz).
      */
-    int SAMPLE_RATE = 44100;
+    int SAMPLERATE = 44100;
 
     /**
      * Computes the audio samples for a given note.

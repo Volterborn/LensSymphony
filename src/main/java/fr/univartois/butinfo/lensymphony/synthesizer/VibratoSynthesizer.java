@@ -53,7 +53,7 @@ public class VibratoSynthesizer extends AbstractNoteSynthesizerDecorator {
         double[] samples = super.synthesize(note, tempo, volume);
         int numSamples = samples.length;
         for (int i = 0; i < numSamples; i++) {
-            double t = i / (double) SAMPLE_RATE;
+            double t = i / (double) SAMPLERATE;
             double vibratoValue = depth * Math.sin(2 * Math.PI * speed * t);
             double newSample = samples[i] + vibratoValue;
             if (newSample > 1.0) {

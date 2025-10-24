@@ -9,13 +9,13 @@ import fr.univartois.butinfo.lensymphony.notes.*;
 /**
  * Simple test class for {@link VibratoSynthesizer}.
  */
-public class VibratoSynthesizerTest {
+class VibratoSynthesizerTest {
 
     /**
      * Tests that the vibrato actually modifies the generated samples.
      */
     @Test
-    public void testSynthesizeWithVibrato() {
+    void testSynthesizeWithVibrato() {
         // Create a simple note (A4)
         NotePitch pitch = NotePitch.of(PitchClass.A, 4);
         Note note = new NoteMusic(pitch, NoteValue.QUARTER);

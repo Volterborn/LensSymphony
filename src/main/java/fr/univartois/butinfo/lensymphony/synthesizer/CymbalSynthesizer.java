@@ -63,7 +63,7 @@ public final class CymbalSynthesizer implements NoteSynthesizer {
     public double[] synthesize(Note note, int tempo, double volume) {
         // 1. Calculate duration and number of samples
         double durationInSeconds = note.getDuration(tempo) / 1000.0;
-        int numSamples = (int) (durationInSeconds * SAMPLE_RATE);
+        int numSamples = (int) (durationInSeconds * SAMPLERATE);
         double[] samples = new double[numSamples];
 
 
@@ -72,7 +72,7 @@ public final class CymbalSynthesizer implements NoteSynthesizer {
         }
 
         for (int i = 0; i < numSamples; i++) {
-            double t = i / (double) SAMPLE_RATE;
+            double t = i / (double) SAMPLERATE;
             double envelope;
             if (t < ATTACK_DURATION) {
                 envelope = t / ATTACK_DURATION;

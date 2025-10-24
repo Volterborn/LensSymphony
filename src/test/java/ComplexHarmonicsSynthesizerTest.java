@@ -76,7 +76,7 @@ class ComplexHarmonicsSynthesizerTest {
     void testSynthesizeReturnsCorrectNumberOfSamples() {
         double durationMs = 500;
         double expectedDurationSec = durationMs / 1000.0;
-        int expectedSamples = (int) (expectedDurationSec * NoteSynthesizer.SAMPLE_RATE); // 0.5 * 44100 = 22050
+        int expectedSamples = (int) (expectedDurationSec * NoteSynthesizer.SAMPLERATE); // 0.5 * 44100 = 22050
 
         Note testNote = new FakeNote(440.0, (int) durationMs);
 
@@ -93,7 +93,7 @@ class ComplexHarmonicsSynthesizerTest {
     void testSynthesizeCalculatesCorrectValuesForSimpleCase() {
         double frequency = 1.0;
         int durationMs = 1000;
-        int numSamples = (int) ((durationMs / 1000.0) * NoteSynthesizer.SAMPLE_RATE); // 44100
+        int numSamples = (int) ((durationMs / 1000.0) * NoteSynthesizer.SAMPLERATE); // 44100
 
         Note testNote = new FakeNote(frequency, durationMs);
 
@@ -113,18 +113,18 @@ class ComplexHarmonicsSynthesizerTest {
 
         assertEquals(0.0, samples[0], delta, "Sample at t=0 should be 0");
 
-        int quarterIndex = NoteSynthesizer.SAMPLE_RATE / 4;
-        double expectedAtQuarter = Math.sin(twoPi * (quarterIndex / (double) NoteSynthesizer.SAMPLE_RATE));
+        int quarterIndex = NoteSynthesizer.SAMPLERATE / 4;
+        double expectedAtQuarter = Math.sin(twoPi * (quarterIndex / (double) NoteSynthesizer.SAMPLERATE));
         assertEquals(1.0, samples[quarterIndex], delta, "Sample at t=0.25 should be 1.0");
         assertEquals(expectedAtQuarter, samples[quarterIndex], delta);
 
-        int halfIndex = NoteSynthesizer.SAMPLE_RATE / 2;
-        double expectedAtHalf = Math.sin(twoPi * (halfIndex / (double) NoteSynthesizer.SAMPLE_RATE));
+        int halfIndex = NoteSynthesizer.SAMPLERATE / 2;
+        double expectedAtHalf = Math.sin(twoPi * (halfIndex / (double) NoteSynthesizer.SAMPLERATE));
         assertEquals(0.0, samples[halfIndex], delta, "Sample at t=0.5 should be 0.0");
         assertEquals(expectedAtHalf, samples[halfIndex], delta);
 
-        int threeQuarterIndex = (NoteSynthesizer.SAMPLE_RATE * 3) / 4;
-        double expectedAtThreeQuarter = Math.sin(twoPi * (threeQuarterIndex / (double) NoteSynthesizer.SAMPLE_RATE));
+        int threeQuarterIndex = (NoteSynthesizer.SAMPLERATE * 3) / 4;
+        double expectedAtThreeQuarter = Math.sin(twoPi * (threeQuarterIndex / (double) NoteSynthesizer.SAMPLERATE));
         assertEquals(-1.0, samples[threeQuarterIndex], delta, "Sample at t=0.75 should be -1.0");
         assertEquals(expectedAtThreeQuarter, samples[threeQuarterIndex], delta);
     }

@@ -42,7 +42,7 @@ class PureSoundGeneratorTest {
     void testSynthesizeRest() {
         // Arrange
         Note rest = new Rest(NoteValue.QUARTER); // 500ms at 120bpm
-        int expectedSamples = (int) ((rest.getDuration(tempo) / 1000.0) * NoteSynthesizer.SAMPLE_RATE);
+        int expectedSamples = (int) ((rest.getDuration(tempo) / 1000.0) * NoteSynthesizer.SAMPLERATE);
 
         // Act
         double[] samples = PureSoundGenerator.instance.synthesize(rest, tempo, volume);
@@ -59,7 +59,7 @@ class PureSoundGeneratorTest {
         // Arrange
         NotePitch pitch = NotePitch.of(PitchClass.A, 4); // 440 Hz
         Note note = new NoteMusic(pitch, NoteValue.QUARTER); // 500ms at 120bpm
-        int expectedSamples = (int) ((note.getDuration(tempo) / 1000.0) * NoteSynthesizer.SAMPLE_RATE);
+        int expectedSamples = (int) ((note.getDuration(tempo) / 1000.0) * NoteSynthesizer.SAMPLERATE);
 
         // Act
         double[] samples = PureSoundGenerator.instance.synthesize(note, tempo, volume);

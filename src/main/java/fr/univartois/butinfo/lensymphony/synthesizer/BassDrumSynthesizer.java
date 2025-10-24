@@ -1,7 +1,6 @@
 package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import fr.univartois.butinfo.lensymphony.notes.Note;
-import fr.univartois.butinfo.lensymphony.notes.Rest;
 
 /**
  * A NoteSynthesizer strategy for simulating a bass drum sound.
@@ -25,12 +24,12 @@ public final class BassDrumSynthesizer implements NoteSynthesizer {
     /**
      * The starting frequency of the sweep (f_start).
      */
-    private static final double START_FREQ = 60.0; // 60 Hz
+    private static final double STARTFREQ = 60.0; // 60 Hz
 
     /**
      * The ending frequency of the sweep (f_end).
      */
-    private static final double END_FREQ = 40.0; // 40 Hz
+    private static final double ENDFREQ = 40.0; // 40 Hz
 
     /**
      * Private constructor to prevent instantiation (Singleton pattern).
@@ -60,14 +59,14 @@ public final class BassDrumSynthesizer implements NoteSynthesizer {
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         double durationInSeconds = note.getDuration(tempo) / 1000.0;
-        int numSamples = (int) (durationInSeconds * SAMPLE_RATE);
+        int numSamples = (int) (durationInSeconds * SAMPLERATE);
         double[] samples = new double[numSamples];
         if (note.getFrequency()== 0) {
             return samples;
         }
         for (int i = 0; i < numSamples; i++) {
-            double t = i / (double) SAMPLE_RATE;
-            double freqt = START_FREQ + (t * (END_FREQ - START_FREQ) / durationInSeconds);
+            double t = i / (double) SAMPLERATE;
+            double freqt = STARTFREQ + (t * (ENDFREQ - STARTFREQ) / durationInSeconds);
             double envelope = Math.exp(-5 * t);
             samples[i] = volume * envelope * Math.sin(2 * Math.PI * freqt * t);
         }

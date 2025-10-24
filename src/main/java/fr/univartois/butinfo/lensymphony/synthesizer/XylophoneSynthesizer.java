@@ -27,12 +27,12 @@ public final class XylophoneSynthesizer implements NoteSynthesizer {
      * The number of harmonics to sum (n in the formula).
      * Set to 5 as suggested by the specification.
      */
-    private static final int numHarmonics = 5;
+    private static final int NUMHARMONICS = 5;
 
     /**
      * Pre-calculated constant 2 * PI for efficiency.
      */
-    private static final double TWO_PI = 2 * Math.PI;
+    private static final double TWOPI = 2 * Math.PI;
 
     /**
      * Private constructor to prevent instantiation (Singleton pattern).
@@ -65,7 +65,7 @@ public final class XylophoneSynthesizer implements NoteSynthesizer {
             return new double[0];
         }
         double durationInSeconds = durationMs / 1000.0;
-        int numSamples = (int) (durationInSeconds * SAMPLE_RATE);
+        int numSamples = (int) (durationInSeconds * SAMPLERATE);
         if (numSamples < 0) {
             numSamples = 0;
         }
@@ -77,21 +77,21 @@ public final class XylophoneSynthesizer implements NoteSynthesizer {
         }
 
 
-        double timeStep = 1.0 / SAMPLE_RATE;
+        double timeStep = 1.0 / SAMPLERATE;
         for (int k = 0; k < numSamples; k++) {
             double t = k * timeStep;
             double harmonicSum = 0.0;
 
-            for (int i = 0; i < numHarmonics; i++) {
+            for (int i = 0; i < NUMHARMONICS; i++) {
                 double currentHarmonicFrequency = Math.pow(2, i) * frequency;
                 double currentHarmonicAmplitude = Math.exp(-2.0 * i + 1.0);
 
-                harmonicSum += currentHarmonicAmplitude * Math.sin(TWO_PI * currentHarmonicFrequency * t);
+                harmonicSum += currentHarmonicAmplitude * Math.sin(TWOPI * currentHarmonicFrequency * t);
             }
 
             double decayFactor = Math.exp(-3.0 * t);
 
-            samples[k] = volume * (decayFactor / numHarmonics) * harmonicSum;
+            samples[k] = volume * (decayFactor / NUMHARMONICS) * harmonicSum;
 
             if (samples[k] > 1.0) {
                 samples[k] = 1.0;

@@ -48,7 +48,7 @@ public final class TimpaniSynthesizer implements NoteSynthesizer {
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         double durationInSeconds = note.getDuration(tempo) / 1000.0;
-        int numSamples = (int) (durationInSeconds * SAMPLE_RATE);
+        int numSamples = (int) (durationInSeconds * SAMPLERATE);
         double[] samples = new double[numSamples];
 
         double baseFrequency = note.getFrequency();
@@ -56,18 +56,18 @@ public final class TimpaniSynthesizer implements NoteSynthesizer {
             return samples;
         }
 
-        double f_start = baseFrequency;
-        double f_end = 0.6 * baseFrequency;
+        double fstart = baseFrequency;
+        double fend = 0.6 * baseFrequency;
 
         for (int i = 0; i < numSamples; i++) {
-            double t = i / (double) SAMPLE_RATE;
+            double t = i / (double) SAMPLERATE;
 
 
-            double freq_t = f_start + (t * (f_end - f_start) / durationInSeconds);
+            double freqt = fstart + (t * (fend - fstart) / durationInSeconds);
 
 
             double envelope = Math.exp(-5 * t);
-            samples[i] = volume * envelope * Math.sin(2 * Math.PI * freq_t * t);
+            samples[i] = volume * envelope * Math.sin(2 * Math.PI * freqt * t);
         }
 
         return samples;

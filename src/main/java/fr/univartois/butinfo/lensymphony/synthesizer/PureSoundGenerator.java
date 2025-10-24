@@ -44,7 +44,7 @@ public final class PureSoundGenerator implements NoteSynthesizer {
         double durationInSeconds = note.getDuration(tempo) / 1000.0; // Duration of the note in seconds
 
         // Determine the number of samples to generate based on the duration and sample rate.
-        int numSamples = (int) (durationInSeconds * SAMPLE_RATE);
+        int numSamples = (int) (durationInSeconds * SAMPLERATE);
         double[] samples = new double[numSamples];
 
         // If Blank, return silence
@@ -56,7 +56,7 @@ public final class PureSoundGenerator implements NoteSynthesizer {
 
         // Generate the samples for the sine wave
         for (int i = 0; i < numSamples; i++) {
-            double t = i / (double) SAMPLE_RATE; // Time calculation
+            double t = i / (double) SAMPLERATE; // Time calculation
             samples[i] = volume * Math.sin(2 * Math.PI * frequency * t); // s(t) = V * sin(2 * PI * f * t)
         }
 

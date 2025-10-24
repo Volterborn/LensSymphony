@@ -17,7 +17,7 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
     /**
      * The default volume level for the notes.
      */
-    private static final double DEFAULT_VOLUME = 1.0;
+    private static final double DEFAULTVOLUME = 1.0;
 
     /**
      * The tempo for this specific voice.
@@ -63,7 +63,7 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
         for (Note note : notes) {
 
             // Synthesize the sound for this note
-            double[] noteSamples = synthesizer.synthesize(note, tempo, DEFAULT_VOLUME);
+            double[] noteSamples = synthesizer.synthesize(note, tempo, DEFAULTVOLUME);
 
             // Append the note's samples to this voice's audio stream
             int previousLength = samples.length;
