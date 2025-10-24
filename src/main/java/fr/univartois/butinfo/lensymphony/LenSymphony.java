@@ -2,6 +2,7 @@ package fr.univartois.butinfo.lensymphony;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Callable; // Import requis par Picocli
@@ -68,6 +69,13 @@ public final class LenSymphony implements Callable<Integer> {
     @Option(names = {"-p", "--play"}, description = "Joue la musique en temps réel (optionnel).")
     private boolean playInRealTime = false;
 
+    /**
+     * Assigns instruments to specific parts (voices). [cite: 526, 527]
+     * This option can be repeated (e.g., -v P1=PIANO -v P2=FLUTE).
+     * Picocli uses '=' as the default separator for Map options.
+     */
+    @Option(names = {"-v", "--voice"}, description = "Assigne un instrument à une voix (ex: -v P1=PIANO).")
+    private Map<String, String> voiceAssignments = new HashMap<>();
 
     /**
      * The main method of the application.
@@ -91,7 +99,7 @@ public final class LenSymphony implements Callable<Integer> {
     @Override
     public Integer call() throws Exception {
 
-        System.out.println("Lecture du fichier : " + inputFile.getAbsolutePath());
+        System.out.println("Reading file: " + inputFile.getAbsolutePath());
 
         SAXParserFactory factory = SAXParserFactory.newInstance();
         SAXParser saxParser = factory.newSAXParser();
@@ -102,28 +110,24 @@ public final class LenSymphony implements Callable<Integer> {
         Map<String, List<Note>> parts = handler.getParts();
         List<Staff> staves = new ArrayList<>();
 
-        // test pour picocli
-        List<Instrument> instrumentCycle = List.of(
-                Instrument.XYLOPHONE,
-                Instrument.XYLOPHONE,
-                Instrument.TRIANGLE,
-                Instrument.SNARE_DRUM,
-                Instrument.BASS_DRUM,
-                Instrument.CYMBAL
-        );
+        System.out.println("Assigning instruments...");
+        for (Map.Entry<String, List<Note>> part : parts.entrySet()) {
+            String partId = part.getKey();
+            List<Note> notesOfStaff = part.getValue();
+            String instrumentName = voiceAssignments.get(partId);
+            Instrument assignedInstrument = Instrument.findByName(instrumentName);
+            if (instrumentName != null) {
+                System.out.println("  - Voice '" + partId + "' assigned to: " + assignedInstrument.name());
+            } else {
+                System.out.println("  - Voice '" + partId + "' (not specified) assigned by default to: " + assignedInstrument.name());
+            }
 
-        int staffIndex = 0;
-        for (List<Note> notesOfStaff : parts.values()) {
-            Instrument assignedInstrument = instrumentCycle.get(staffIndex % instrumentCycle.size());
             Staff staff = new Staff(assignedInstrument);
-
             for (Note note : notesOfStaff) {
                 staff.addNote(note);
             }
             staves.add(staff);
-            staffIndex++;
         }
-        // test pour l'instant
 
 
         Piece piece = new Piece(tempo, staves);
@@ -132,23 +136,24 @@ public final class LenSymphony implements Callable<Integer> {
             MusicSynthesizer oneVoice = new SimpleMusicSynthesizer((int) piece.getTempo(), staff, staff.getInstrument().getSynthesizer());
             voices.add(oneVoice);
         }
+
         MusicSynthesizer musicSynthetizer = new CompositeMusicSynthesizer(voices);
-        System.out.println("Synthèse en cours...");
+        System.out.println("Synthesizing...");
         musicSynthetizer.synthesize();
-        System.out.println("Synthèse terminée.");
+        System.out.println("Synthesis finished.");
         if (playInRealTime) {
-            System.out.println("Lecture en temps réel...");
+            System.out.println("Playing in real time...");
             musicSynthetizer.play();
-            System.out.println("Lecture terminée.");
+            System.out.println("Playback finished.");
         }
         if (outputFile != null) {
             String path = outputFile.getAbsolutePath();
-            System.out.println("Sauvegarde dans " + path + "...");
+            System.out.println("Saving to " + path + "...");
             musicSynthetizer.save(path);
-            System.out.println("Sauvegarde terminée.");
+            System.out.println("Save finished.");
         }
         if (!playInRealTime && outputFile == null) {
-            System.out.println("Synthèse terminée. Aucune action (-p ou -o) n'a été demandée.");
+            System.out.println("Synthesis finished. No action (-p or -o) was requested.");
         }
         return 0;
     }

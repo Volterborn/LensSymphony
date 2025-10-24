@@ -138,6 +138,33 @@ public enum Instrument {
     }
 
     /**
+     * Finds an Instrument by its name (case-insensitive).
+     * If the name is null, empty, or not found, it returns a default instrument (PIANO).
+     * This method is crucial for parsing the -v/--voice command-line option.
+     *
+     * @param name The name of the instrument to find (e.g., "PIANO", "flute").
+     * @return The corresponding Instrument enum, or PIANO as a default.
+     */
+    public static Instrument findByName(String name) {
+        Instrument defaultInstrument = Instrument.PIANO;
+
+        if (name == null || name.trim().isEmpty()) {
+            return defaultInstrument;
+        }
+
+        String nameUpper = name.trim().toUpperCase();
+
+        try {
+            return Instrument.valueOf(nameUpper);
+        } catch (IllegalArgumentException e) {
+            System.err.println(
+                    "Warning: The instrument '" + name + "' is not recognized."
+                            + " Using default instrument (PIANO).");
+            return defaultInstrument;
+        }
+    }
+
+    /**
      * Returns the note synthesizer for this instrument.
      * @return The note synthesizer.
      */
