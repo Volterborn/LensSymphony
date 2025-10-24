@@ -1,7 +1,6 @@
 package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import fr.univartois.butinfo.lensymphony.notes.Note;
-import fr.univartois.butinfo.lensymphony.notes.Rest;
 import java.util.Random;
 
 /**
@@ -27,7 +26,7 @@ public final class SnareDrumSynthesizer implements NoteSynthesizer {
      * The duration of the attack phase in seconds.
      * This is the 'a' parameter in the envelope formula.
      */
-    private static final double ATTACK_DURATION = 0.005; // 5ms
+    private static final double ATTACKDURATION = 0.005; // 5ms
 
     /**
      * A shared random number generator for the noise.
@@ -62,7 +61,7 @@ public final class SnareDrumSynthesizer implements NoteSynthesizer {
     public double[] synthesize(Note note, int tempo, double volume) {
         // 1. Calculate duration and number of samples
         double durationInSeconds = note.getDuration(tempo) / 1000.0;
-        int numSamples = (int) (durationInSeconds * SAMPLE_RATE);
+        int numSamples = (int) (durationInSeconds * SAMPLERATE);
         double[] samples = new double[numSamples];
 
         if (note.getFrequency() == 0 ) {
@@ -70,13 +69,13 @@ public final class SnareDrumSynthesizer implements NoteSynthesizer {
         }
 
         for (int i = 0; i < numSamples; i++) {
-            double t = i / (double) SAMPLE_RATE;
+            double t = i / (double) SAMPLERATE;
             double envelope;
 
-            if (t < ATTACK_DURATION) {
-                envelope = t / ATTACK_DURATION;
+            if (t < ATTACKDURATION) {
+                envelope = t / ATTACKDURATION;
             } else {
-                envelope = Math.exp(15 * (ATTACK_DURATION - t));
+                envelope = Math.exp(15 * (ATTACKDURATION - t));
             }
 
             double noise = this.random.nextDouble(-1 ,1);

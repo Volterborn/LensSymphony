@@ -40,7 +40,7 @@ class ADSREnvelopeSynthesizerTest {
     /**
      * The audio sample rate (standard).
      */
-    private final int sampleRate = NoteSynthesizer.SAMPLE_RATE; // 44100 Hz
+    private final int sampleRate = NoteSynthesizer.SAMPLERATE; // 44100 Hz
 
     /**
      * Tolerance for double comparison.

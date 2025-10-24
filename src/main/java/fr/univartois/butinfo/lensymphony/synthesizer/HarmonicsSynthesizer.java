@@ -52,7 +52,7 @@ public class HarmonicsSynthesizer extends AbstractNoteSynthesizerDecorator {
         int numSamples = baseSamples.length;
 
         for (int k = 0; k < numSamples; k++) {
-            double t = (double) k / SAMPLE_RATE;
+            double t = (double) k / SAMPLERATE;
             double harmonicsSum = 0.0;
 
             for (int i = 2; i <= this.numHarmonics; i++) {

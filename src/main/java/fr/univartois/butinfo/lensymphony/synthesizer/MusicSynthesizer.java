@@ -23,7 +23,7 @@
 
 package fr.univartois.butinfo.lensymphony.synthesizer;
 
-import static fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer.SAMPLE_RATE;
+import static fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer.SAMPLERATE;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -91,7 +91,7 @@ public interface MusicSynthesizer {
      * @see #synthesize()
      */
     default void play() throws LineUnavailableException {
-        AudioFormat format = new AudioFormat(SAMPLE_RATE, Short.SIZE, 1, true, false);
+        AudioFormat format = new AudioFormat(SAMPLERATE, Short.SIZE, 1, true, false);
         try (SourceDataLine line = AudioSystem.getSourceDataLine(format)) {
             line.open(format);
             line.start();
@@ -112,7 +112,7 @@ public interface MusicSynthesizer {
      * @see #synthesize()
      */
     default void save(String filename) throws IOException {
-        AudioFormat format = new AudioFormat(SAMPLE_RATE, Short.SIZE, 1, true, false);
+        AudioFormat format = new AudioFormat(SAMPLERATE, Short.SIZE, 1, true, false);
         byte[] audioData = getAudioData();
         ByteArrayInputStream bais = new ByteArrayInputStream(audioData);
         AudioInputStream ais = new AudioInputStream(bais, format, audioData.length);

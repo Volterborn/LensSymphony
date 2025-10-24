@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class XylophoneSynthesizerTest {
+class XylophoneSynthesizerTest {
 
     @Test
     @DisplayName("Singleton instance is not null and identical")

@@ -102,7 +102,7 @@ public class ADSREnvelopeSynthesizer extends AbstractNoteSynthesizerDecorator {
         // 5. Apply the envelope V(t) to each sample s(t)
         // s'(t) = s(t) * V(t)
         for (int i = 0; i < numSamples; i++) {
-            double t = i / (double) SAMPLE_RATE; // Current time in seconds
+            double t = i / (double) SAMPLERATE; // Current time in seconds
             double volumeMultiplier; // Will be assigned in one of the branches
 
             if (t < attackEnd) {

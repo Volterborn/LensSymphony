@@ -70,17 +70,17 @@ public class ComplexHarmonicsSynthesizer extends AbstractNoteSynthesizerDecorato
         }
         double durationMs = note.getDuration(tempo);
         double durationSec = durationMs / 1000.0;
-        int numSamples = (int) (durationSec * SAMPLE_RATE);
+        int numSamples = (int) (durationSec * SAMPLERATE);
         double[] samples = new double[numSamples];
         double twoPi = 2 * Math.PI;
         for (int j = 0; j < numSamples; j++) {
-            double t = j / (double) SAMPLE_RATE;
+            double t = j / (double) SAMPLERATE;
             double sum = 0.0;
             for (int i = 1; i <= n; i++) {
-                int h_i = h.applyAsInt(i);
-                double a_it = a.apply(i, t);
-                double sinWave = Math.sin(twoPi * h_i * frequency * t);
-                sum += a_it * sinWave;
+                int hi = h.applyAsInt(i);
+                double ait = a.apply(i, t);
+                double sinWave = Math.sin(twoPi * hi * frequency * t);
+                sum += ait * sinWave;
             }
             samples[j] = (volume / n) * sum;
         }

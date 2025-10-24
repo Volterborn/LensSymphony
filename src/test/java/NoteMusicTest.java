@@ -5,14 +5,14 @@ import fr.univartois.butinfo.lensymphony.notes.PitchClass;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-public class NoteMusicTest {
+class NoteMusicTest {
 
 
     /**
      * Test method for getFrequency()
      */
     @Test
-    public void testGetFrequency() {
+    void testGetFrequency() {
         NotePitch pitch = NotePitch.of(PitchClass.A, 4); // A4
         NoteValue value = NoteValue.QUARTER; // Quarter note
         NoteMusic note = new NoteMusic(pitch, value);
@@ -24,7 +24,7 @@ public class NoteMusicTest {
      * Test method for getDuration
      */
     @Test
-    public void testGetDuration() {
+    void testGetDuration() {
         NotePitch pitch = NotePitch.of(PitchClass.C, 4); // C4
         NoteValue value = NoteValue.HALF; // Half note
         NoteMusic note = new NoteMusic(pitch, value);
@@ -36,7 +36,7 @@ public class NoteMusicTest {
      * Test method for getPitch()
      */
     @Test
-    public void testGetPitch() {
+    void testGetPitch() {
         NotePitch pitch = NotePitch.of(PitchClass.E, 5); // E5
         NoteValue value = NoteValue.WHOLE; // Whole note
         NoteMusic note = new NoteMusic(pitch, value);
@@ -47,7 +47,7 @@ public class NoteMusicTest {
      * Test method for getValue()
      */
     @Test
-    public void testGetValue() {
+    void testGetValue() {
         NotePitch pitch = NotePitch.of(PitchClass.G, 3); // G3
         NoteValue value = NoteValue.EIGHTH; // Eighth note
         NoteMusic note = new NoteMusic(pitch, value);

@@ -4,7 +4,7 @@ import fr.univartois.butinfo.lensymphony.notes.*;
 
 import java.lang.reflect.Field;
 
-public class FermataTest {
+class FermataTest {
 
     /**
      * Utility method to retrieve the value of the DURATION_MULTIPLIER constant
@@ -26,7 +26,7 @@ public class FermataTest {
      * by the defined constant.
      */
     @Test
-    public void testGetDuration() {
+    void testGetDuration() {
         double multiplier = getDurationMultiplier();
         NotePitch pitch = NotePitch.of(PitchClass.C, 4);
         NoteValue value = NoteValue.QUARTER;
@@ -45,7 +45,7 @@ public class FermataTest {
      * Test that the frequency remains the same for the decorated note.
      */
     @Test
-    public void testGetFrequency() {
+    void testGetFrequency() {
         NotePitch pitch = NotePitch.of(PitchClass.A, 4);
         NoteValue value = NoteValue.HALF;
         NoteMusic baseNote = new NoteMusic(pitch, value);
@@ -60,7 +60,7 @@ public class FermataTest {
      * Ensures that decorators can be stacked and work together.
      */
     @Test
-    public void testCombinedDecorators() {
+     void testCombinedDecorators() {
         double multiplier = getDurationMultiplier();
         NotePitch pitch = NotePitch.of(PitchClass.F, 4);
         NoteValue value = NoteValue.EIGHTH;
@@ -81,7 +81,7 @@ public class FermataTest {
      * regardless of the tempo.
      */
     @Test
-    public void testDifferentTempo() {
+     void testDifferentTempo() {
         double multiplier = getDurationMultiplier();
         NotePitch pitch = NotePitch.of(PitchClass.G, 3);
         NoteValue value = NoteValue.HALF;

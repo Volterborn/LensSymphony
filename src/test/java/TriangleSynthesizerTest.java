@@ -28,7 +28,7 @@ class TriangleSynthesizerTest {
 
         // Check that the number of samples is correct for the duration
         double durationInSeconds = note.getDuration(tempo) / 1000.0;
-        int expectedSamples = (int) (durationInSeconds * NoteSynthesizer.SAMPLE_RATE);
+        int expectedSamples = (int) (durationInSeconds * NoteSynthesizer.SAMPLERATE);
         assertEquals(expectedSamples, samples.length, "A note should produce samples with its duration");
 
         // Check that the sound is not silent by checking its energy

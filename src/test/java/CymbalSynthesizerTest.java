@@ -3,7 +3,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class CymbalSynthesizerTest {
+class CymbalSynthesizerTest {
     /**
      * Test method to verify that the Cymbal synthesizer exists and is correctly associated with the CYMBAL instrument.
      */

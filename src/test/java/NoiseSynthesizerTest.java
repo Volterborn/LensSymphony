@@ -17,7 +17,7 @@ import java.util.Arrays;
  * @author Gauthier De Massary
  * @version 0.1.0
  */
-public class NoiseSynthesizerTest {
+class NoiseSynthesizerTest {
 
     /**
      * A simple mock NoteSynthesizer that returns a constant array of samples.
