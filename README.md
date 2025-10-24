@@ -345,32 +345,32 @@ NoteDoted o-- Note : decoratedNote
 
 ## Feature list
 
-| Features                                               | Design Pattern(s) (?)       | Author(s) |
-|--------------------------------------------------------|-----------------------------|-----------|
-| Representation of a note's pitch (name + octave)       |                             |           |
-| Representation of a note/silence value                 |                             |           |
-| Representation of a musical note                       |                             |           |
-| Representation of a silence                            |                             |           |
-| Representation of a point on a note                    |                             |           |
-| Representation of a tie between notes                  |                             |           |
-| Representation of a staff                              |                             |           |
-| Traversal of notes/silences in a staff                 |                             |           |
-| Representation of a musical piece                      |                             |           |
-| Creation of musical elements (notes, silences)         |                             |           |
-| Generation of the "pure" sound for a note              |                             |           |
-| Addition of harmonics to the sound of a note           |                             |           |
-| Application of an ADSR envelope to the sound of a note |                             |           |
-| Application of a vibrato to the sound of a note        |                             |           |
-| Addition of random noise to the sound of a note        |                             |           |
-| Synthesis of the bass drum sound                       |                             |           |
-| Synthesis of the snare drum sound                      |                             |           |
-| Synthesis of the cymbal sound                          |                             |           |
-| Synthesis of the triangle sound                        |                             |           |
-| Synthesis of the timpani sound                         |                             |           |
-| Synthesis of the xylophone sound                       |                             |           |
-| Definition of virtual instruments                      |                             |           |
-| Synthesis of the ensemble piece sound                  |                             |           |
-| Command line management                                |                             |           |
+| Features                                               | Design Pattern(s) (?) | Author(s)       |
+|--------------------------------------------------------|-----------------------|-----------------|
+| Representation of a note's pitch (name + octave)       | Factory               | Matheo          |
+| Representation of a note/silence value                 | Enum                  | Damien          |
+| Representation of a musical note                       | Factory               | Alexy           |
+| Representation of a silence                            | Factory               | Damien          |
+| Representation of a point on a note                    | Decorator             | Gauthier        |
+| Representation of a tie between notes                  | Composite             | Damien          |
+| Representation of a staff                              | Aggregate / Iterable  | Alexy           |
+| Traversal of notes/silences in a staff                 | Iterator              | Matheo          |
+| Representation of a musical piece                      | Aggregate / Composite | Damien          |
+| Creation of musical elements (notes, silences)         | Factory + Singleton   | Gauthier        |
+| Generation of the "pure" sound for a note              | Strategy + Singleton  | Alexy           |
+| Addition of harmonics to the sound of a note           | Decorator             | Gauthier        |
+| Application of an ADSR envelope to the sound of a note | Decorator             | Damien          |
+| Application of a vibrato to the sound of a note        | Decorator             | Alexy           |
+| Addition of random noise to the sound of a note        | Decorator             | Matheo          |
+| Synthesis of the bass drum sound                       | Strategy              | Matheo          |
+| Synthesis of the snare drum sound                      | Strategy              | Damien          |
+| Synthesis of the cymbal sound                          | Strategy              | Alexy           |
+| Synthesis of the triangle sound                        | Strategy              | Gauthier        |
+| Synthesis of the timpani sound                         | Strategy              | Damien/Gauthier |
+| Synthesis of the xylophone sound                       | Strategy              | Matheo          |
+| Definition of virtual instruments                      | Enum + Strategy       | All             |
+| Synthesis of the ensemble piece sound                  | Facade                | All             |
+| Command line management                                | Facade / Client       | Matheo          |
 
 ## Team
 
