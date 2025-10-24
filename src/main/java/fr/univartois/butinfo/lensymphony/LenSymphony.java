@@ -4,6 +4,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Callable; // Import requis par Picocli
 
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
@@ -18,51 +19,90 @@ import fr.univartois.butinfo.lensymphony.synthesizer.MusicSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SimpleMusicSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.CompositeMusicSynthesizer;
 
+// Imports Picocli (Ticket #35)
+import picocli.CommandLine;
+import picocli.CommandLine.Command;
+import picocli.CommandLine.Option;
+
 /**
  * The LenSymphony class provides a simple application to synthesize and play music from a
  * MusicXML file.
- * This file must be provided as a command line argument to the application.
+ *
+ * This class is now implemented as a Picocli command to handle CLI arguments.
+ * It implements Callable<Integer> which is the standard way to run Picocli commands.
  *
  * @author Romain Wallon
- * @version 0.1.1
+ * @author Matheo Maroille
+ * @author Gauthier De Massary
+ * @author Damien Chirez
+ * @author Alexy Ringard
+ * @version 0.2.0 (Sprint 6 CLI)
  */
-public final class LenSymphony {
+public final class LenSymphony implements Callable<Integer> {
 
     /**
      * The note factory used to create notes.
      * This is set to the SimpleNoteFactory singleton.
+     * It is no longer static to work with Picocli's instance-based approach.
      */
-    private static final AbstractNoteFactory noteFactory = SimpleNoteFactory.getInstance();
+    private final AbstractNoteFactory noteFactory = SimpleNoteFactory.getInstance();
 
     /**
-     * Disables instantiation.
+     * The MusicXML input file. This is mandatory.
+     * Picocli will automatically enforce this (required = true).
      */
-    private LenSymphony() {
-        throw new AssertionError("No LenSymphony instances for you!");
-    }
+    @Option(names = {"-i", "--input"}, required = true, description = "Le fichier MusicXML en entrée.")
+    private File inputFile;
+
+    /**
+     * The output .wav file path. This is optional.
+     * If not provided, no file will be saved.
+     */
+    @Option(names = {"-o", "--output"}, description = "Le fichier .wav de sortie (optionnel).")
+    private File outputFile = null;
+
+    /**
+     * Flag to enable real-time playback. This is optional.
+     * If not provided, the music will not be played.
+     */
+    @Option(names = {"-p", "--play"}, description = "Joue la musique en temps réel (optionnel).")
+    private boolean playInRealTime = false;
+
 
     /**
      * The main method of the application.
+     * This is now a simple launcher for the Picocli command.
      *
-     * @param args The command line arguments, which must contain exactly the path to the
-     * MusicXML file to play.
-     *
-     * @throws Exception If any error occurs.
+     * @param args The command line arguments, which will be parsed by Picocli.
      */
-    public static void main(String[] args) throws Exception {
-        if (args.length != 1) {
-            throw new IllegalArgumentException("MusicXML file is required as single argument");
-        }
+    public static void main(String[] args) {
+        int exitCode = new CommandLine(new LenSymphony()).execute(args);
+        System.exit(exitCode);
+    }
+
+    /**
+     * The main business logic of the application.
+     * This method is called by Picocli after parsing the arguments.
+     * It contains the logic that was previously in the main() method.
+     *
+     * @return 0 on success, 1 on failure.
+     * @throws Exception If any error occurs during parsing or synthesis.
+     */
+    @Override
+    public Integer call() throws Exception {
+
+        System.out.println("Lecture du fichier : " + inputFile.getAbsolutePath());
 
         SAXParserFactory factory = SAXParserFactory.newInstance();
         SAXParser saxParser = factory.newSAXParser();
         MusicXMLSaxParser handler = new MusicXMLSaxParser(noteFactory);
-        saxParser.parse(new File(args[0]), handler);
+        saxParser.parse(inputFile, handler);
 
         int tempo = handler.getTempo();
         Map<String, List<Note>> parts = handler.getParts();
         List<Staff> staves = new ArrayList<>();
 
+        // test pour picocli
         List<Instrument> instrumentCycle = List.of(
                 Instrument.XYLOPHONE,
                 Instrument.XYLOPHONE,
@@ -73,7 +113,6 @@ public final class LenSymphony {
         );
 
         int staffIndex = 0;
-
         for (List<Note> notesOfStaff : parts.values()) {
             Instrument assignedInstrument = instrumentCycle.get(staffIndex % instrumentCycle.size());
             Staff staff = new Staff(assignedInstrument);
@@ -84,17 +123,34 @@ public final class LenSymphony {
             staves.add(staff);
             staffIndex++;
         }
+        // test pour l'instant
+
+
         Piece piece = new Piece(tempo, staves);
-
         List<MusicSynthesizer> voices = new ArrayList<>();
-
         for (Staff staff : piece) {
             MusicSynthesizer oneVoice = new SimpleMusicSynthesizer((int) piece.getTempo(), staff, staff.getInstrument().getSynthesizer());
             voices.add(oneVoice);
         }
         MusicSynthesizer musicSynthetizer = new CompositeMusicSynthesizer(voices);
+        System.out.println("Synthèse en cours...");
         musicSynthetizer.synthesize();
-        musicSynthetizer.play();
+        System.out.println("Synthèse terminée.");
+        if (playInRealTime) {
+            System.out.println("Lecture en temps réel...");
+            musicSynthetizer.play();
+            System.out.println("Lecture terminée.");
+        }
+        if (outputFile != null) {
+            String path = outputFile.getAbsolutePath();
+            System.out.println("Sauvegarde dans " + path + "...");
+            musicSynthetizer.save(path);
+            System.out.println("Sauvegarde terminée.");
+        }
+        if (!playInRealTime && outputFile == null) {
+            System.out.println("Synthèse terminée. Aucune action (-p ou -o) n'a été demandée.");
+        }
+        return 0;
     }
 
 }
