@@ -1,5 +1,3 @@
-package fr.univartois.butinfo.lensymphony.model; // Assure-toi que c'est le bon package
-
 import fr.univartois.butinfo.lensymphony.model.Instrument;
 import fr.univartois.butinfo.lensymphony.synthesizer.ADSREnvelopeSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicsSynthesizer;
